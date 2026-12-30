@@ -64,6 +64,11 @@
       found: ['The "api" pod keeps crashing because it cannot reach its database. Check the database first.'],
       sleep: ['Good night. I send nothing until you press Send.']
     };
+    // Too many pokes
+    face.addEventListener('lumi', e => {
+      const on = moods.find(b => b.getAttribute('aria-pressed') === 'true');
+      bubble.textContent = e.detail === 'mad' ? 'Hey! That’s enough poking. I’m trying to work here.' : lines[on.dataset.mood][0];
+    });
     moods.forEach(b => b.addEventListener('click', () => {
       moods.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       lumi.mood(b.dataset.mood); bubble.textContent = lines[b.dataset.mood][0];

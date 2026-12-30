@@ -185,11 +185,13 @@ h3{font-weight:600;font-size:20px;line-height:1.3;letter-spacing:-.015em}
 .faq details p{color:var(--soft);padding:0 40px 24px 0;max-width:64ch}
 
 /* closing beam */
-.end{position:relative;overflow:hidden;background:var(--navy);padding-block:clamp(88px,12vw,180px)}
-.end>svg{position:absolute;inset:0;width:100%;height:100%}
+/* pale without 3D; .spot is added once the light is drawn, so the dark text is always on light */
+.end{position:relative;overflow:hidden;background:var(--beam);padding-block:clamp(88px,12vw,180px)}
+.end.spot{background:var(--navy)}
+#light{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0}.spot #light{opacity:1}
 .end .lumi{position:absolute;width:clamp(230px,27vw,400px);left:calc(13.6% - clamp(230px,27vw,400px)/2);top:50%;transform:translateY(-50%);z-index:1}
-.end .in{position:relative;pointer-events:none;display:grid;justify-items:end}
-.end .in>div{width:min(100%,620px);pointer-events:auto}
+.end .in{position:relative;z-index:3;pointer-events:none;display:grid;justify-items:end}
+.end .in>div{width:min(100%,540px);margin-right:6vw;pointer-events:auto}
 .end h2{color:var(--navy);max-width:none}.end p{color:#2b3b61;margin:18px 0 28px}
 .end .btn.main{background:var(--navy);color:#fff}.end .btn.main:hover{background:#1b2d54}
 
@@ -236,6 +238,7 @@ pre{margin:0;background:var(--navy);color:var(--beam);border-radius:14px;padding
   .try{position:static}
   .tour{min-height:0}.tour li{width:auto}.tour .shot{position:static;margin:0 0 24px}.tour .body p{padding-bottom:18px}
   .also{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .end .lumi{position:relative;left:auto;top:auto;transform:none;width:230px;margin:-28px auto 44px;z-index:3}.end .in{justify-items:center}.end .in>div{margin-right:0}.end.spot{padding-block:64px 88px}
   .meet{grid-template-columns:minmax(0,1fr)}.head nav{gap:20px}.head .in{gap:22px}
   .os{grid-template-columns:minmax(0,1fr)}
 }
@@ -255,8 +258,9 @@ pre{margin:0;background:var(--navy);color:var(--beam);border-radius:14px;padding
   .cloud tbody th{font-size:20px}
   .cloud td{margin-top:12px}.cloud td::before{content:attr(data-l);display:block;font-weight:600}
   .foot .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot .in>div:first-child{grid-column:1/-1}
-  .end{background:var(--beam);clip-path:polygon(0 9vw,100% 0,100% 100%,0 100%);margin-top:-9vw}.end>svg{display:none}
-  .end .lumi{position:static;transform:none;width:220px;margin:-28px auto 0}.talk .lumi{width:min(100%,330px)}
+  .end{background:var(--beam);clip-path:polygon(0 9vw,100% 0,100% 100%,0 100%);margin-top:-9vw}
+  .end.spot{background:var(--navy);clip-path:none;margin-top:0}
+  .talk .lumi{width:min(100%,330px)}
   .perch{height:112px;margin-top:-64px}.perch .lumi{width:160px;height:160px}
   .lost{grid-template-columns:minmax(0,1fr)}.lost .lumi{max-width:240px;margin-left:-24px}
   .shot{overflow-x:auto}.panel .shot{display:block;place-items:start}

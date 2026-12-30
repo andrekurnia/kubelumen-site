@@ -3,10 +3,11 @@
 
   In HTML:   <canvas data-lumi="idle" data-still="assets/lumi/idle.png"></canvas>
   In code:   const lumi = Lumi.mount(canvas, { mood: 'idle' });
-             lumi.mood('think');      idle, happy, hello, think, found, sleep, shine, spot, logo, peek
+             lumi.mood('think');      idle, happy, hello, think, found, sleep, shine, glad, spot, mad, logo, peek
              lumi.play('happy', 1500) a mood for a moment, then back
-             lumi.poke();             hop and wink into the logo
-             lumi.look(yaw, pitch);   point the face; lumi.look(null) follows the pointer again
+             lumi.poke();             hop and wink into the logo; five quick pokes make Lumi mad for a moment
+             lumi.look(yaw, pitch);   point the face; lumi.look(yaw, pitch, .2) also follows the pointer a little;
+                                      lumi.look(null) follows it fully again
              lumi.hold(true);         stop moving; lumi.hold(false) goes on
              lumi.destroy();
   Options:   { mood, head: true } shows only the head, for small avatars. { ground: true } adds a shadow.
@@ -29,6 +30,7 @@ uniform vec3 uHL, uHR; uniform vec4 uDots; uniform float uAlert, uLine, uGround;
 #define GLOW uMood.x
 #define DIM uMood.y
 #define OH uMood.z
+#define MAD uMood.w
 
 float hexagon(vec2 p, float r){
   const vec3 k = vec3(-.8660254, .5, .5773503);
@@ -58,6 +60,7 @@ float eye(vec2 q, float s){
   float e = oval(c, vec2(.14, max(.2 * open, .02)));
   e = mix(e, arc(c + vec2(0., .07), vec2(.867, .498), .13, .036), HAPPY);
   e = mix(e, arc(vec2(c.x, .06 - c.y), vec2(.841, .54), .13, .026), SLEEP);
+  e = mix(e, max(e, (c.y - .055 - .62 * s * c.x) * .85), MAD);      // angry eyelids
   float l = s < 0. ? length(q - vec2(-.404, 0.)) - .228 : beamShape(vec2(q.y, q.x - .237), .115, .365, .272) - .035;
   return mix(e, l, LOGO);
 }
@@ -68,7 +71,12 @@ float mouth(vec2 q){
   float grin = max(length(g) - .15, g.y - .02) - .012;
   m = mix(m, grin, GRIN);
   m = mix(m, oval(c + vec2(0., .06), vec2(.055, .07)), OH);
+  m = mix(m, arc(c + vec2(0., .13), vec2(.783, .622), .1, .024), MAD);
   return m + LOGO * .3;
+}
+float brow(vec2 q){
+  vec2 p = vec2(abs(q.x - uGaze.x * .075), q.y - uGaze.y * .06) - vec2(.15, .2), b = vec2(.3, .185);
+  return length(p - b * clamp(dot(p, b) / dot(b, b), 0., 1.)) - .034 + (1. - MAD) * .3;
 }
 vec3 toBody(vec3 p){
   p = uRot * (p - uOff);
@@ -102,6 +110,14 @@ vec2 map(vec3 w){
       if (d < res.x) res = vec2(d, 2.);
     }
   }
+  if (uDots.z > .01) {                        // steam
+    vec3 a = w - uOff; a.x = abs(a.x);
+    for (int i = 0; i < 3; i++) {
+      float f = fract(uDots.x * .42 + float(i) / 3.);
+      float d = length(a - vec3(.6 + .42 * f, .66 + .6 * f, 0.)) - .15 * uDots.z * sin(3.1416 * sqrt(f));
+      if (d < res.x) res = vec2(d, 3.);
+    }
+  }
   return res;
 }
 vec3 normalAt(vec3 p){
@@ -121,12 +137,14 @@ vec3 paint(vec3 p, vec3 rd, float part, float px){
 
   vec3 blueDark = vec3(.045, .13, .47), blueLight = vec3(.19, .42, .97);
   vec3 blue = mix(blueDark, blueLight, light) + soft * .55 + rim * vec3(.25, .4, .7);
+  if (part > 2.5) return mix(vec3(.72, .78, .92), vec3(1.), light);
   if (part > 1.5) return mix(vec3(.13, .33, .9), vec3(.5, .68, 1.), light) + soft * .5;
   if (part > .5) return blue;
 
   float lit = mix(light, 1., GLOW * .3);
   vec3 white = mix(vec3(.47, .57, .88), vec3(.985, .99, 1.), lit) + soft * .12 + rim * vec3(.1, .16, .3);
   white *= mix(vec3(1.), vec3(.6, .7, .93), DIM);
+  white *= mix(vec3(1.), mix(vec3(1., .8, .78), vec3(1., .5, .46), smoothstep(-.7, .9, q.y)), MAD);
   float seam = px / max(dot(n, -rd), .12);
   vec3 col = mix(blue, white, smoothstep(-seam, seam, q.z - .03));
   if (q.z > .08) {
@@ -139,6 +157,7 @@ vec3 paint(vec3 p, vec3 rd, float part, float px){
     vec2 t = f - vec2(0., -.33) - uGaze * vec2(.07, .05);
     vec3 inside = mix(vec3(.06, .1, .24), vec3(1., .5, .48), smoothstep(px * 1.5, -px * 1.5, length(t * vec2(.8, 1.)) - .085) * GRIN);
     col = mix(col, inside, mk);
+    col = mix(col, vec3(.05, .08, .2), smoothstep(px, -px, brow(f)));
     // eyes: dark glass with light inside
     float s = f.x < uGaze.x * .075 * (1. - LOGO) - .24 * LOGO * .5 ? -1. : 1.;
     float e = eye(f, s), ek = smoothstep(px, -px, e);
@@ -163,7 +182,7 @@ void main(){
   float px = 2. * view / uRes.y;
   vec3 ro = vec3(0., 0., 7.), rd = normalize(vec3(uv, -7.));
   float t = 5.1, near = 1e3, best = 0., close = 1e3; vec2 h;
-  bool empty = length(uv - vec2(0., uOff.y * .5)) > 1.5 && uDots.w < .01;   // nothing to see in the corners
+  bool empty = length(uv - vec2(0., uOff.y * .5)) > 1.5 && uDots.w + uDots.z < .01;   // nothing to see in the corners
   for (int i = 0; i < 50; i++) {
     if (empty) break;
     h = map(ro + rd * t);
@@ -193,7 +212,7 @@ void main(){
 }`;
 
   /* Moods: each one lists only what differs from the resting face */
-  const REST = { open: 1, happy: 0, sleep: 0, logo: 0, grin: 0, oh: 0, blush: .4, shine: 0, glow: .16, dim: 0, dots: 0, alert: 0, yaw: 0, pitch: 0, roll: 0, gx: 0, gy: 0, follow: 1, y: 0,
+  const REST = { open: 1, happy: 0, sleep: 0, logo: 0, grin: 0, oh: 0, blush: .4, shine: 0, glow: .16, dim: 0, dots: 0, alert: 0, mad: 0, steam: 0, yaw: 0, pitch: 0, roll: 0, gx: 0, gy: 0, follow: 1, y: 0,
     lx: -1, ly: -.52, lz: .14, rx: 1, ry: -.52, rz: .14 };
   const MOODS = {
     idle: {},
@@ -203,11 +222,13 @@ void main(){
     found: { open: 1.16, oh: 1, glow: .95, alert: 1, rx: 1.13, ry: .5, rz: .25, blush: .15 },
     sleep: { sleep: 1, oh: .8, dim: 1, glow: .05, roll: .13, pitch: -.16, follow: 0, blush: .5 },
     shine: { shine: 1, glow: .9, blush: .3 },
+    glad: { shine: 1, glow: 1, grin: 1, blush: 1 },
+    mad: { mad: 1, steam: 1, alert: 1, glow: .95, blush: 0, follow: 0, pitch: -.08, lx: -1.04, ly: -.56, lz: .34, rx: 1.04, ry: -.56, rz: .34 },
     spot: { shine: 1, glow: 1, oh: 1, rx: 1.1, ry: .4, rz: .3 },
     logo: { logo: 1, blush: 0, glow: .7, follow: 0 },
     peek: { y: -.46, lx: -.6, ly: 0, lz: .5, rx: .6, ry: 0, rz: .5, glow: .2, follow: .7 }
   };
-  const SNAPPY = { open: 60, logo: 90, happy: 80, sleep: 160, shine: 160 };
+  const SNAPPY = { mad: 80, open: 60, logo: 90, happy: 80, sleep: 160, shine: 160 };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const all = new Set();
@@ -265,9 +286,9 @@ void main(){
     gl.uniform2f(u.uGaze, v.gx, v.gy);
     gl.uniform4f(u.uEye, v.openL, v.openR, v.happy, v.sleep);
     gl.uniform4f(u.uFace, v.logo, v.grin, v.blush, v.shine);
-    gl.uniform4f(u.uMood, v.glow, v.dim, v.oh, 0);
+    gl.uniform4f(u.uMood, v.glow, v.dim, v.oh, v.mad);
     gl.uniform3f(u.uHL, v.lx, v.ly, v.lz); gl.uniform3f(u.uHR, v.rx, v.ry, v.rz);
-    gl.uniform4f(u.uDots, v.spin, v.head, 0, v.head ? 0 : v.dots); gl.uniform1f(u.uAlert, v.alert);
+    gl.uniform4f(u.uDots, v.spin, v.head, v.head ? 0 : v.steam, v.head ? 0 : v.dots); gl.uniform1f(u.uAlert, v.alert);
     gl.uniform1f(u.uLine, v.line); gl.uniform1f(u.uGround, v.ground);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     target.clearRect(0, 0, w, h);
@@ -281,14 +302,18 @@ void main(){
     let base = MOODS[opt.mood] ? opt.mood : 'idle', now = base, until = 0, hover = false, seen = false, fixed = null, alive = true, held = false;
     const s = { ...REST, ...MOODS[base] };                                   // eased values
     const spring = { yaw: [0, 0], pitch: [0, 0], roll: [0, 0], sq: [1, 0], hop: [0, 0] };  // [place, speed]
-    let blinkAt = 1.5 + Math.random() * 2, glance = { x: 0, y: 0, next: 0 }, time = Math.random() * 9, jumpIn = 0, spin = 0;
+    let blinkAt = 1.5 + Math.random() * 2, glance = { x: 0, y: 0, next: 0 }, time = Math.random() * 9, jumpIn = 0, spin = 0, pokes = [], shown = null;
 
-    const goal = () => ({ ...REST, ...MOODS[base === 'peek' ? 'peek' : now], ...(base === 'peek' && now !== 'peek' ? { ...pick(MOODS[now], ['happy', 'grin', 'blush', 'logo', 'oh', 'open', 'glow']), y: -.2 } : {}) });
+    const goal = () => ({ ...REST, ...MOODS[base === 'peek' ? 'peek' : now], ...(base === 'peek' && now !== 'peek' ? { ...pick(MOODS[now], ['happy', 'grin', 'blush', 'logo', 'oh', 'open', 'glow', 'mad', 'alert', 'pitch']), y: -.2 } : {}) });
     const pick = (o, keys) => Object.fromEntries(keys.filter(k => k in o).map(k => [k, o[k]]));
     const pull = (k, to, stiff, damp, dt) => { const a = spring[k]; a[1] += ((to - a[0]) * stiff - a[1] * damp) * dt; a[0] += a[1] * dt; };
 
     function lookAt() {
-      if (fixed) return fixed;
+      if (!fixed) return wander();
+      const w = fixed.free ? wander() : { x: 0, y: 0 };
+      return { x: fixed.x + w.x * fixed.free, y: fixed.y + w.y * fixed.free };
+    }
+    function wander() {
       const t = performance.now();
       if (t - pointer.at < 5000) {
         const r = canvas.getBoundingClientRect(), reach = Math.max(260, innerWidth * .32);
@@ -297,13 +322,17 @@ void main(){
       if (time > glance.next) { glance = { x: Math.random() < .4 ? 0 : Math.random() * 1.3 - .65, y: Math.random() * .7 - .3, next: time + 1.6 + Math.random() * 2.6 }; }
       return glance;
     }
+    const smile = () => base === 'shine' ? 'glad' : 'happy';
+    // Pages can listen for "lumi" events: detail is "mad" or "calm"
+    const tell = what => canvas.dispatchEvent(new CustomEvent('lumi', { detail: what }));
+    function back() { const was = now; until = 0; now = hover && was !== 'mad' && !calm.matches ? smile() : base; if (was === 'mad') tell('calm'); }
     function step(dt) {
       time += dt;
-      if (until && time > until) { until = 0; now = hover && !fixed ? 'happy' : base; }
+      if (until && performance.now() > until) back();
       const g = goal(), look = lookAt();
       for (const k in g) if (k !== 'follow') s[k] += (g[k] - s[k]) * (1 - Math.exp(-dt * 1000 / (SNAPPY[k] || 120)));
       s.follow = g.follow;
-      const f = fixed ? 1 : g.follow;
+      const f = fixed ? (g.follow ? 1 : 0) : g.follow;
       for (let left = dt; left > 0; left -= .012) {
         const d = Math.min(left, .012);
         pull('yaw', g.yaw + look.x * (fixed ? 1 : .62) * f, 70, 12, d); pull('pitch', g.pitch + look.y * (fixed ? 1 : .42) * f, 70, 12, d);
@@ -312,7 +341,7 @@ void main(){
         if (jumpIn > 0) { jumpIn -= d; if (jumpIn <= 0) { hop[1] = 3; spring.sq[1] += 3.2; } }
         if (hop[0] > 0 || hop[1] > 0) { hop[1] -= 15 * d; hop[0] += hop[1] * d; if (hop[0] <= 0) { hop[0] = 0; hop[1] = 0; spring.sq[1] -= 3.4; } }
       }
-      const eyes = fixed ? { x: .45, y: fixed.y * 1.6 } : look, ex = g.gx + eyes.x * f, ey = g.gy + eyes.y * f, k = 1 - Math.exp(-dt * 1000 / 70);
+      const eyes = fixed ? { x: look.x * .8, y: look.y * 1.2 } : look, ex = g.gx + eyes.x * f, ey = g.gy + eyes.y * f, k = 1 - Math.exp(-dt * 1000 / 70);
       s.ex = (s.ex || 0) + (ex - (s.ex || 0)) * k; s.ey = (s.ey || 0) + (ey - (s.ey || 0)) * k;
       spin += dt * 2.6;
     }
@@ -320,8 +349,9 @@ void main(){
       let lid = 1;
       if (!calm.matches) { const b = time - blinkAt; if (b > 0) { lid = clamp(Math.abs(b - .075) / .075, .06, 1); if (b > .15) { blinkAt = time + (Math.random() < .18 ? .12 : 2.2 + Math.random() * 3.4); lid = 1; } } }
       const live = calm.matches ? 0 : 1, breath = Math.sin(time * (now === 'sleep' ? 1.3 : 2.1)) * live, wave = now === 'hello' ? Math.sin(time * 9) * .13 * live : 0;
+      const rage = now === 'mad' ? Math.sin(time * 41) * .03 * live : 0;
       const pulse = now === 'think' ? Math.sin(time * 3.4) * .2 * live : 0;
-      return { ...s, yaw: spring.yaw[0], pitch: spring.pitch[0], roll: spring.roll[0] + (now === 'sleep' ? breath * .02 : 0), sq: clamp(spring.sq[0] + breath * .008, .72, 1.25),
+      return { ...s, yaw: spring.yaw[0], pitch: spring.pitch[0], roll: spring.roll[0] + (now === 'sleep' ? breath * .02 : 0) + rage, sq: clamp(spring.sq[0] + breath * .008, .72, 1.25),
         y: s.y + spring.hop[0] + breath * (ground ? 0 : .022), gx: clamp(s.ex || 0, -1, 1), gy: clamp(s.ey || 0, -1, 1), openL: s.open * lid, openR: s.open * lid,
         ly: s.ly + (base === 'peek' ? line + .05 - s.y - spring.hop[0] : breath * .025), ry: s.ry + (base === 'peek' ? line + .05 - s.y - spring.hop[0] : -breath * .025) + Math.abs(wave) * .3, rx: s.rx + wave,
         glow: clamp(s.glow + pulse, 0, 1), spin, line, ground, head };
@@ -331,7 +361,8 @@ void main(){
       const w = Math.round(Math.min(canvas.clientWidth * clamp(devicePixelRatio || 1, 1.6, 2) * quality, 720)); if (!w) return;
       const h = Math.round(w * canvas.clientHeight / canvas.clientWidth);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      paint(ctx, w, h, values());
+      shown = values(); paint(ctx, w, h, shown);
+      if (opt.onframe) opt.onframe(self);
       canvas.classList.add('ready');
     }
     // With reduced motion there is no animation: each change is drawn once, already finished
@@ -341,13 +372,33 @@ void main(){
       canvas, step, draw, refresh, seen: () => alive && seen && !held && !document.hidden, get dead() { return engine.dead; },
       hold(on) { held = on; if (!on) refresh(); return self; },
       mood(name) { if (MOODS[name]) { base = now = name; until = 0; if (!calm.matches && name !== 'sleep' && spring.hop[0] === 0) spring.sq[1] -= 1.6; refresh(); } return self; },
-      play(name, ms = 1500) { if (MOODS[name]) { now = name; until = time + ms / 1000; if (calm.matches) setTimeout(() => { if (alive) { now = base; refresh(); } }, ms); refresh(); } return self; },
-      poke() { if (!calm.matches && spring.hop[0] === 0 && jumpIn <= 0) { spring.sq[1] -= 4; jumpIn = .09; } return self.play('logo', 1500); },
-      look(yaw, pitch = 0) { fixed = yaw === null ? null : { x: yaw, y: pitch }; return self; },
+      play(name, ms = 1500) { if (MOODS[name]) { now = name; until = performance.now() + ms; if (calm.matches) setTimeout(() => { if (alive && now === name) { back(); refresh(); } }, ms); refresh(); } return self; },
+      poke() {
+        // Five quick pokes are too many
+        const t = performance.now(); pokes = pokes.filter(x => t - x < 4000); pokes.push(t);
+        if (now === 'mad') { if (!calm.matches) spring.sq[1] -= 2.5; return self; }
+        if (pokes.length > 4) { pokes = []; self.play('mad', 3800); if (!calm.matches) spring.sq[1] -= 5; tell('mad'); return self; }
+        if (!calm.matches && spring.hop[0] === 0 && jumpIn <= 0) { spring.sq[1] -= 4; jumpIn = .09; } return self.play('logo', 1500);
+      },
+      look(yaw, pitch = 0, free = 0) { fixed = yaw === null ? null : { x: yaw, y: pitch, free }; return self; },
+      // Where light leaves the face, in pixels on the screen. In the logo wink it leaves the beam instead of the eyes
+      eyes() {
+        const v = shown; if (!v) return null;
+        const r = canvas.getBoundingClientRect(), unit = r.height / (head ? 2.24 : 3.1), mix = (a, b) => a + (b - a) * v.logo;
+        const cy = Math.cos(v.yaw), sy = Math.sin(v.yaw), cx = Math.cos(-v.pitch), sx = Math.sin(-v.pitch), cz = Math.cos(v.roll), sz = Math.sin(v.roll);
+        const at = side => {
+          const x = mix(side * .3 + v.gx * .075, .52), y = mix(.07 + v.gy * .06, 0), z = .4;
+          const wx = (cy * cz + sy * sx * sz) * x + (sy * sx * cz - cy * sz) * y + sy * cx * z;
+          const wy = cx * sz * x + cx * cz * y - sx * z, wz = (cy * sx * sz - sy * cz) * x + (sy * sz + cy * sx * cz) * y + cy * cx * z;
+          const near = 7 / (7 - wz);
+          return { x: r.left + r.width / 2 + wx * near * unit, y: r.top + r.height / 2 - (((wy + 1) * v.sq - 1) + v.y) * near * unit };
+        };
+        return { left: at(-1), right: at(1), size: mix(.15, .36) * unit, unit, logo: v.logo, mad: v.mad, open: Math.min(1, v.openL) };
+      },
       fallback() { if (!canvas.dataset.still || !canvas.isConnected) return; const i = new Image(); i.src = canvas.dataset.still; i.alt = canvas.getAttribute('aria-label') || ''; i.className = canvas.className + ' ready'; canvas.replaceWith(i); },
       destroy() { alive = false; all.delete(self); watcher.disconnect(); canvas.removeEventListener('pointerenter', enter); canvas.removeEventListener('pointerleave', leave); canvas.removeEventListener('click', self.poke); delete canvas.lumi; }
     };
-    const enter = e => { if (e.pointerType === 'touch') return; hover = true; if (!until && (base === 'idle' || base === 'peek' || base === 'hello' || base === 'shine')) { now = 'happy'; refresh(); } };
+    const enter = e => { if (e.pointerType === 'touch') return; hover = true; if (!until && (base === 'idle' || base === 'peek' || base === 'hello' || base === 'shine')) { now = smile(); refresh(); } };
     const leave = () => { hover = false; if (!until) { now = base; refresh(); } };
     canvas.addEventListener('pointerenter', enter); canvas.addEventListener('pointerleave', leave); canvas.addEventListener('click', self.poke);
     const watcher = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) refresh(); }); watcher.observe(canvas);
