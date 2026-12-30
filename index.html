@@ -27,7 +27,7 @@
   <a class="logo" href="index.html" aria-label="KubeLumen home"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
-    <a href="#tour">Tour</a><a href="#features">Features</a><a href="#cloud">CCE and ACK</a><a href="security.html">Security</a>
+    <a href="#tour">Tour</a><a href="#features">Features</a><a href="#lumi">Lumi</a><a href="#cloud">CCE and ACK</a><a href="security.html">Security</a>
     <a data-repo hidden>GitHub</a>
     <a class="btn main" href="download.html">Get the beta</a>
   </nav>
@@ -96,7 +96,7 @@
     <li><button type="button" aria-expanded="false">Connection help</button><div class="body"><p>When a cluster does not answer, you get numbered steps for the likely cause, such as an expired sign-in, a missing plugin or a bad certificate.</p><div class="shot"><img loading="lazy" src="assets/img/connect.png" width="740" height="360" alt="Cluster is unreachable, followed by four numbered steps and a Retry connection button."></div></div></li>
     <li><button type="button" aria-expanded="false">GitOps warning</button><div class="body"><p>If Argo CD or Flux owns an object, the preview says so. You know your change may be undone before you make it.</p><div class="shot"><img loading="lazy" src="assets/img/gitops.png" width="968" height="796" alt="Change preview with a warning that Argo CD manages this deployment and can revert the change."></div></div></li>
     <li><button type="button" aria-expanded="false">Blue-green updates <span class="beta">Beta</span></button><div class="body"><p>Start the new version beside the old one, switch traffic, and watch. If it fails, KubeLumen can switch back by itself.</p><div class="shot"><img loading="lazy" src="assets/img/bluegreen.png" width="1140" height="610" alt="Blue and green versions of the web deployment. Green is active and a Roll back to blue button is ready."></div></div></li>
-    <li><button type="button" aria-expanded="false">AI assistant <span class="beta">Beta</span></button><div class="body"><p>Bring your own key for OpenAI, Anthropic, Gemini or a compatible service. You see the exact data before it is sent. The assistant can only read.</p><div class="shot"><img loading="lazy" src="assets/img/assistant.png" width="820" height="500" alt="Sample assistant answer with a health summary, observations and three suggested next steps."></div></div></li>
+    <li><button type="button" aria-expanded="false">Lumi, the AI assistant <span class="beta">Beta</span></button><div class="body"><p>Bring your own key for OpenAI, Anthropic, Gemini or a compatible service. You see the exact data before it is sent. Lumi can only read.</p><div class="shot"><img loading="lazy" src="assets/img/assistant.png" width="820" height="500" alt="Sample assistant answer with a health summary, observations and three suggested next steps."></div></div></li>
     <li><button type="button" aria-expanded="false">Monitoring in one step <span class="beta">Beta</span></button><div class="body"><p>Install Prometheus, Loki, Tempo and Grafana together to collect metrics, events, logs and traces. Remove them just as easily.</p><div class="shot"><img loading="lazy" src="assets/img/melt.png" width="1372" height="724" alt="Monitoring view with eight components, all marked Ready."></div></div></li>
     <li><button type="button" aria-expanded="false">Built-in guide</button><div class="body"><p>28 ideas, 37 status labels and 20 step-by-step tasks in plain words. It works offline and needs no cluster.</p><div class="shot"><img loading="lazy" src="assets/img/guide.png" width="1372" height="842" alt="Guide view explaining cluster, node, namespace, pod, container and image in plain words."></div></div></li>
   </ol>
@@ -105,6 +105,24 @@
     <div><h3>Helm releases</h3><p>List, upgrade and roll back, with a preview first.</p></div>
     <div><h3>Cost estimate</h3><p>Monthly cost per namespace in US dollars or rupiah, from prices you set.</p></div>
     <div><h3>Big clusters</h3><p>Tables built for more than 5,000 pods, with live updates and custom resources.</p></div>
+  </div>
+</div></section>
+
+<section class="band sky" id="lumi"><div class="in meet">
+  <div>
+    <h2>Meet Lumi</h2>
+    <p class="lead">Lumi is the AI assistant in KubeLumen. It reads what your cluster reports, explains it in plain words and suggests what to check next.</p>
+    <div class="moods" role="group" aria-label="See how Lumi reacts">
+      <button type="button" data-mood="hello" aria-pressed="true">Say hello</button>
+      <button type="button" data-mood="think" aria-pressed="false">Ask a question</button>
+      <button type="button" data-mood="found" aria-pressed="false">Find a problem</button>
+      <button type="button" data-mood="sleep" aria-pressed="false">Say good night</button>
+    </div>
+    <p class="small">These replies are samples. In the app, Lumi is in beta and uses your own AI key.</p>
+  </div>
+  <div class="talk">
+    <p class="bubble" id="bubble" role="status">Hi, I’m Lumi. I look at your cluster and explain what I see.</p>
+    <canvas class="lumi" id="meet" data-lumi="hello" data-ground data-still="assets/lumi/hello.png" role="img" aria-label="Lumi, a white hexagon character with blue arms and legs"></canvas>
   </div>
 </div></section>
 
@@ -143,7 +161,8 @@
 </div></section>
 
 <section class="band end">
-  <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe6ff"/></linearGradient></defs><path d="M322 232 1440-150V710L322 328Z" fill="url(#lg)"/><circle cx="196" cy="280" r="84" fill="#fff"/></svg>
+  <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe6ff"/></linearGradient></defs><path d="M322 232 1440-150V710L322 328Z" fill="url(#lg)"/></svg>
+  <canvas class="lumi" data-lumi="idle" data-still="assets/lumi/idle.png" aria-hidden="true"></canvas>
   <div class="in"><div><h2>Turn the light on</h2><p class="lead">Add one kubeconfig file. Your cluster stays read-only until you decide otherwise.</p><div class="btns"><a class="btn main" href="download.html">Get the beta</a></div></div></div>
 </section>
 </main>
@@ -154,6 +173,6 @@
   <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
   <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
 </div></footer>
-<script src="config.js"></script><script src="js/site.js"></script><script src="js/beam.js"></script>
+<script src="config.js"></script><script src="js/lumi.js"></script><script src="js/site.js"></script><script src="js/beam.js"></script>
 </body>
 </html>

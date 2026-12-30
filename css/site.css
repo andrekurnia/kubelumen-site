@@ -140,6 +140,26 @@ h3{font-weight:600;font-size:20px;line-height:1.3;letter-spacing:-.015em}
 .also{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px;margin-top:clamp(48px,6vw,88px)}
 .also p{color:var(--soft);font-size:16px;margin-top:6px}
 
+/* Lumi */
+.lumi{display:block;aspect-ratio:1;opacity:0;transition:opacity .35s;cursor:pointer;-webkit-tap-highlight-color:transparent}.lumi.ready{opacity:1}
+.sky{background:var(--sky);color:var(--ink);padding-block:clamp(56px,6vw,88px)}
+.sky .lead{color:#1b2d54;margin-top:20px}.sky .small{color:#1b2d54;max-width:44ch}
+.sky h2{font-size:clamp(40px,6vw,84px)}
+.sky :focus-visible{outline-color:var(--navy)}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 5vw;align-items:center}
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 24px}
+.moods button{min-height:48px;padding:0 20px;border-radius:99px;border:1px solid var(--navy);font-weight:600;font-size:16px}
+.moods button:hover{background:#a9c4ff}
+.moods [aria-pressed=true],.moods [aria-pressed=true]:hover{background:var(--navy);color:#fff}
+.talk{display:grid;justify-items:center}
+.talk .lumi{width:min(100%,500px)}
+.bubble{position:relative;background:#fff;border-radius:18px;padding:16px 22px;font-weight:500;font-size:18px;line-height:1.4;width:min(100%,400px);min-height:108px;display:grid;align-items:center;margin-bottom:-14px;z-index:1}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-9px;width:20px;height:20px;margin-left:-10px;background:#fff;border-radius:0 0 5px 0;transform:rotate(45deg)}
+.perch{display:flex;justify-content:flex-end;height:154px;margin-top:-154px;padding-right:5%;pointer-events:none}
+.perch .lumi{width:220px;height:220px;flex:none;position:relative;z-index:1;pointer-events:auto}
+.lost{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px 5vw;align-items:center}
+.lost .lumi{width:100%;max-width:340px}
+
 /* cloud */
 .cloud{background:var(--blue);color:#fff}
 .cloud .lead{color:#e2eaff}
@@ -167,8 +187,9 @@ h3{font-weight:600;font-size:20px;line-height:1.3;letter-spacing:-.015em}
 /* closing beam */
 .end{position:relative;overflow:hidden;background:var(--navy);padding-block:clamp(88px,12vw,180px)}
 .end>svg{position:absolute;inset:0;width:100%;height:100%}
-.end .in{position:relative;display:grid;justify-items:end}
-.end .in>div{width:min(100%,620px)}
+.end .lumi{position:absolute;width:clamp(230px,27vw,400px);left:calc(13.6% - clamp(230px,27vw,400px)/2);top:50%;transform:translateY(-50%);z-index:1}
+.end .in{position:relative;pointer-events:none;display:grid;justify-items:end}
+.end .in>div{width:min(100%,620px);pointer-events:auto}
 .end h2{color:var(--navy);max-width:none}.end p{color:#2b3b61;margin:18px 0 28px}
 .end .btn.main{background:var(--navy);color:#fff}.end .btn.main:hover{background:#1b2d54}
 
@@ -215,6 +236,7 @@ pre{margin:0;background:var(--navy);color:var(--beam);border-radius:14px;padding
   .try{position:static}
   .tour{min-height:0}.tour li{width:auto}.tour .shot{position:static;margin:0 0 24px}.tour .body p{padding-bottom:18px}
   .also{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meet{grid-template-columns:minmax(0,1fr)}.head nav{gap:20px}.head .in{gap:22px}
   .os{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
@@ -234,6 +256,9 @@ pre{margin:0;background:var(--navy);color:var(--beam);border-radius:14px;padding
   .cloud td{margin-top:12px}.cloud td::before{content:attr(data-l);display:block;font-weight:600}
   .foot .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot .in>div:first-child{grid-column:1/-1}
   .end{background:var(--beam);clip-path:polygon(0 9vw,100% 0,100% 100%,0 100%);margin-top:-9vw}.end>svg{display:none}
+  .end .lumi{position:static;transform:none;width:220px;margin:-28px auto 0}.talk .lumi{width:min(100%,330px)}
+  .perch{height:112px;margin-top:-64px}.perch .lumi{width:160px;height:160px}
+  .lost{grid-template-columns:minmax(0,1fr)}.lost .lumi{max-width:240px;margin-left:-24px}
   .shot{overflow-x:auto}.panel .shot{display:block;place-items:start}
   .panel img,.tour .shot img{width:680px;max-width:none;height:auto}
   .tour .shot img[width="740"]{width:100%}

@@ -54,6 +54,22 @@
     items.forEach(x => { const on = x === li; x.classList.toggle('open', on); $('button', x).setAttribute('aria-expanded', String(on)); });
   }));
 
+  /* Lumi's replies */
+  const face = $('#meet'), bubble = $('#bubble');
+  if (face && window.Lumi) {
+    const lumi = Lumi.mount(face, { mood: 'hello', ground: true }), moods = $$('.moods button');
+    const lines = {
+      hello: ['Hi, I’m Lumi. I look at your cluster and explain what I see.'],
+      think: ['Let me read the metrics, logs, events and traces you chose to send.'],
+      found: ['The "api" pod keeps crashing because it cannot reach its database. Check the database first.'],
+      sleep: ['Good night. I send nothing until you press Send.']
+    };
+    moods.forEach(b => b.addEventListener('click', () => {
+      moods.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      lumi.mood(b.dataset.mood); bubble.textContent = lines[b.dataset.mood][0];
+    }));
+  }
+
   /* Safety demo */
   const sw = $('#readonly');
   if (sw) {
