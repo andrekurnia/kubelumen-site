@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>KubeLumen security</title>
+<meta name="description" content="What KubeLumen keeps on your computer, what it sends out, the rules it follows and its limits.">
+<link rel="canonical" href="https://kubelumen.andrekurnia.com/security.html">
+<meta name="theme-color" content="#0b1731">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="10 3 100 114"><path fill-rule="evenodd" d="M12.5 29.67 57.5 3.67a5 5 0 0 1 5 0l45 26a5 5 0 0 1 2.5 4.33v52a5 5 0 0 1-2.5 4.33l-45 26a5 5 0 0 1-5 0l-45-26A5 5 0 0 1 10 86V34a5 5 0 0 1 2.5-4.33ZM88.9 36.9l-32 13.7a1.5 1.5 0 0 0-.9 1.4v16a1.5 1.5 0 0 0 .9 1.4l32 13.7a1.5 1.5 0 0 0 2.1-1.4V38.3a1.5 1.5 0 0 0-2.1-1.4ZM50 60a13 13 0 1 1-26 0 13 13 0 0 1 26 0Z"/></symbol><symbol id="hex" viewBox="-2 -2 40 45"><path d="M18 0 36 10.4v20.8L18 41.6 0 31.2V10.4Z"/></symbol></svg>
+
+<header class="head"><div class="in">
+  <a class="logo" href="index.html" aria-label="KubeLumen home"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html#tour">Tour</a><a href="index.html#features">Features</a><a href="index.html#cloud">CCE and ACK</a><a href="security.html" aria-current="page">Security</a>
+    <a data-repo hidden>GitHub</a>
+    <a class="btn main" href="download.html">Get the beta</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="dark page"><div class="in">
+  <h1>Your cluster access stays with you</h1>
+  <p class="lead">A Kubernetes app holds the keys to your systems. This page says what KubeLumen does with them, what it sends out, and where its limits are.</p>
+</div></section>
+<section class="dark band flush"><div class="in">
+  <div class="flow">
+    <div class="home"><h3>Stays on your computer</h3><ul>
+      <li><b>Kubeconfig files</b>Read where they are, never copied.</li>
+      <li><b>Tokens and certificates</b>Kept in the app’s core, away from the screens you see.</li>
+      <li><b>Secret values</b>Masked until you reveal them, and never written to logs.</li>
+      <li><b>Your settings and prices</b>Saved in a local file with no passwords in it.</li></ul></div>
+    <div class="away"><h3>Leaves only when you use it</h3><ul>
+      <li><b>To your clusters</b>Normal Kubernetes requests, using your own account.</li>
+      <li><b>To your AI provider</b>The data you previewed, after you press Send. Off until you set it up.</li>
+      <li><b>To Huawei Cloud or Alibaba Cloud</b>Only through the cloud tool you already installed and signed in to.</li>
+      <li><b>To us</b>Nothing. The app has no usage tracking, analytics or crash reports.</li></ul></div>
+  </div>
+</div></section>
+<section class="band lit"><div class="in">
+  <div class="top"><h2>The rules the app must follow</h2><p class="lead">Breaking any of these counts as a security bug.</p></div>
+  <div class="rows">
+    <div><h3>Read-only means read-only</h3><p>The core of the app blocks changes, terminals and port forwarding. Hiding a button is never the only protection.</p></div>
+    <div><h3>No change without a preview</h3><p>Each change is checked against your permissions, tested by the cluster and shown to you line by line. The preview expires, works once, and is dropped if the resource changes in the meantime.</p></div>
+    <div><h3>No hidden programs</h3><p>Some kubeconfig files start another program to sign in. KubeLumen shows that program and waits for your approval. If its settings change, it asks again.</p></div>
+    <div><h3>Screens can’t reach your keys</h3><p>The part that draws the app runs in a sandbox. It has no direct network access and talks to the core through a short list of checked messages.</p></div>
+    <div><h3>AI can only read</h3><p>The assistant summarises and suggests. It cannot change a cluster. If you save your AI key, your operating system’s key store encrypts it.</p></div>
+  </div>
+</div></section>
+<section class="band lit flush"><div class="in">
+  <div class="top"><h2>What we can’t promise yet</h2><p class="lead">You should weigh these before you use the beta at work.</p></div>
+  <div class="rows">
+    <div><h3>Installers are not signed</h3><p>Your system cannot confirm who made the file. Signing is planned.</p></div>
+    <div><h3>Secret hiding is not perfect</h3><p>The assistant removes values that look like passwords or keys, but unusual formats can pass. Read the preview before you send it.</p></div>
+    <div><h3>Limited testing on live systems</h3><p>Automatic tests run on a small real cluster. CCE and ACK accounts and very large clusters have not been tested live.</p></div>
+    <div><h3>The Docker version is less protected</h3><p>Inside a container, one layer of the browser sandbox is off. Use the desktop app if you can, and never open the container’s port to the internet.</p></div>
+  </div>
+</div></section>
+<section class="band dark"><div class="in two">
+  <div><h2>Found a security problem?</h2><p class="lead">Please report it privately, not in a public issue.</p></div>
+  <div><p class="lead">The project is not public on GitHub yet. Once it is, use “Report a vulnerability” in the Security tab of the project on GitHub. Tell us the version, your system and how to repeat it. Never include real passwords, tokens or kubeconfig files.</p><p class="btns gap"><a class="btn main" data-repo="/security" hidden>Report on GitHub</a></p></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="in">
+  <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
+  <div><b>Product</b><a href="index.html#features">Features</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
+  <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
+  <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
+</div></footer>
+<script src="config.js"></script><script src="js/site.js"></script>
+</body>
+</html>

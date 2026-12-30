@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Download KubeLumen</title>
+<meta name="description" content="Download the KubeLumen beta for Windows, macOS and Linux, and connect your first cluster.">
+<link rel="canonical" href="https://kubelumen.andrekurnia.com/download.html">
+<meta name="theme-color" content="#0b1731">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="10 3 100 114"><path fill-rule="evenodd" d="M12.5 29.67 57.5 3.67a5 5 0 0 1 5 0l45 26a5 5 0 0 1 2.5 4.33v52a5 5 0 0 1-2.5 4.33l-45 26a5 5 0 0 1-5 0l-45-26A5 5 0 0 1 10 86V34a5 5 0 0 1 2.5-4.33ZM88.9 36.9l-32 13.7a1.5 1.5 0 0 0-.9 1.4v16a1.5 1.5 0 0 0 .9 1.4l32 13.7a1.5 1.5 0 0 0 2.1-1.4V38.3a1.5 1.5 0 0 0-2.1-1.4ZM50 60a13 13 0 1 1-26 0 13 13 0 0 1 26 0Z"/></symbol><symbol id="hex" viewBox="-2 -2 40 45"><path d="M18 0 36 10.4v20.8L18 41.6 0 31.2V10.4Z"/></symbol></svg>
+
+<header class="head"><div class="in">
+  <a class="logo" href="index.html" aria-label="KubeLumen home"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html#tour">Tour</a><a href="index.html#features">Features</a><a href="index.html#cloud">CCE and ACK</a><a href="security.html">Security</a>
+    <a data-repo hidden>GitHub</a>
+    <a class="btn main" href="download.html" aria-current="page">Get the beta</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="dark page"><div class="in">
+  <h1>Get the beta</h1>
+  <p class="lead">Version <span data-version>0.2.0-beta.1</span> for Windows, macOS and Linux. Free, with no account. Links appear here when the first public beta is published.</p>
+</div></section>
+<section class="dark band flush"><div class="in">
+  <div class="os">
+    <section data-os="win"><h2>Windows</h2><p class="small">Windows on 64-bit PCs.</p><ul>
+      <li><span>Most PCs<small>x64 installer</small></span><span class="soon" data-dl="win-x64" data-name="for Windows x64">Not published yet</span></li>
+      <li><span>Snapdragon PCs<small>ARM64 installer</small></span><span class="soon" data-dl="win-arm64" data-name="for Windows ARM64">Not published yet</span></li></ul></section>
+    <section data-os="mac"><h2>macOS</h2><p class="small">Check Apple menu, About This Mac.</p><ul>
+      <li><span>Apple silicon<small>M-series, DMG</small></span><span class="soon" data-dl="mac-arm64" data-name="for Apple silicon">Not published yet</span></li>
+      <li><span>Intel<small>x64, DMG</small></span><span class="soon" data-dl="mac-x64" data-name="for Intel Macs">Not published yet</span></li></ul></section>
+    <section data-os="linux"><h2>Linux</h2><p class="small">64-bit x64 systems.</p><ul>
+      <li><span>Most distributions<small>AppImage</small></span><span class="soon" data-dl="linux-appimage" data-name="as an AppImage">Not published yet</span></li>
+      <li><span>Debian and Ubuntu<small>deb package</small></span><span class="soon" data-dl="linux-deb" data-name="as a deb package">Not published yet</span></li></ul></section>
+  </div>
+</div></section>
+<section class="band lit"><div class="in two">
+  <div><h2>Your system will show a warning</h2><p class="lead">The beta installers are not signed yet, so Windows SmartScreen and macOS Gatekeeper will warn you. Only continue if you downloaded the file from this page.</p></div>
+  <div><h2>Try it on a test cluster first</h2><p class="lead">Some features have only been tested with simulated clusters. The <a href="index.html#status">beta status</a> lists them.</p></div>
+</div></section>
+<section class="band lit flush"><div class="in faq">
+  <h2>Your first five minutes</h2>
+  <ol class="first">
+    <li><span>1</span><div><h3>Add your cluster</h3><p>Click + on the left and choose your kubeconfig file. The app reads it where it is and does not copy it.</p></div></li>
+    <li><span>2</span><div><h3>Pick the contexts you want</h3><p>If a context runs a sign-in program, KubeLumen shows it and asks before running it.</p></div></li>
+    <li><span>3</span><div><h3>Open Problems</h3><p>You get a list of what is wrong, the proof, and a suggested next step for each one.</p></div></li>
+    <li><span>4</span><div><h3>Stay read-only while you look around</h3><p>Turn on writes for one cluster only when you are ready to change something.</p></div></li>
+  </ol>
+</div></section>
+<section class="band dark"><div class="in two">
+  <div><h2>Build it yourself</h2><p class="lead">The source code is not public yet. Once you have it, you also need Node.js 24. These commands install the parts, build the app and open it.</p><p class="btns"><a class="btn line" data-repo hidden>Open the source code</a></p></div>
+  <pre><code>cd kubelumen
+npm ci
+npm start</code></pre>
+</div></section>
+</main>
+
+<footer class="foot"><div class="in">
+  <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
+  <div><b>Product</b><a href="index.html#features">Features</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
+  <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
+  <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
+</div></footer>
+<script src="config.js"></script><script src="js/site.js"></script>
+</body>
+</html>

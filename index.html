@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>KubeLumen: see what’s wrong in Kubernetes</title>
+<meta name="description" content="A free desktop app for Kubernetes. It finds what is broken, explains it in plain words, and shows every change before it happens.">
+<meta property="og:title" content="KubeLumen: See what’s wrong. Fix it faster.">
+<meta property="og:description" content="A free desktop app for Kubernetes that explains problems in plain words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kubelumen.andrekurnia.com/">
+<meta property="og:image" content="https://kubelumen.andrekurnia.com/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kubelumen.andrekurnia.com/">
+<meta name="theme-color" content="#0b1731">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="10 3 100 114"><path fill-rule="evenodd" d="M12.5 29.67 57.5 3.67a5 5 0 0 1 5 0l45 26a5 5 0 0 1 2.5 4.33v52a5 5 0 0 1-2.5 4.33l-45 26a5 5 0 0 1-5 0l-45-26A5 5 0 0 1 10 86V34a5 5 0 0 1 2.5-4.33ZM88.9 36.9l-32 13.7a1.5 1.5 0 0 0-.9 1.4v16a1.5 1.5 0 0 0 .9 1.4l32 13.7a1.5 1.5 0 0 0 2.1-1.4V38.3a1.5 1.5 0 0 0-2.1-1.4ZM50 60a13 13 0 1 1-26 0 13 13 0 0 1 26 0Z"/></symbol><symbol id="hex" viewBox="-2 -2 40 45"><path d="M18 0 36 10.4v20.8L18 41.6 0 31.2V10.4Z"/></symbol></svg>
+
+<header class="head"><div class="in">
+  <a class="logo" href="index.html" aria-label="KubeLumen home"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#tour">Tour</a><a href="#features">Features</a><a href="#cloud">CCE and ACK</a><a href="security.html">Security</a>
+    <a data-repo hidden>GitHub</a>
+    <a class="btn main" href="download.html">Get the beta</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="dark">
+  <div class="hero"><div class="in top">
+    <h1>See what’s wrong.<br>Fix it faster.</h1>
+    <div>
+      <p class="lead">KubeLumen is a free desktop app for Kubernetes. It finds what is broken, explains it in plain words, and shows every change before it happens.</p>
+      <div class="btns"><a class="btn main" href="download.html">Get the beta</a><a class="btn line" href="#tour">Take the tour</a></div>
+    </div>
+  </div></div>
+  <div class="stage">
+    <canvas id="beam" role="img" aria-label="A lamp shines a beam across a dark cluster of pods. Three broken pods turn red when the light reaches them."></canvas>
+    <button class="pause" id="pause" type="button">Pause</button>
+  </div>
+  <div class="finds" role="group" aria-label="Problems in the simulated cluster">
+    <button type="button" aria-pressed="false"><b>No room to run</b><code>Pending, Insufficient cpu</code>No machine has enough free CPU. Ask for less, free some up, or add a node.</button>
+    <button type="button" aria-pressed="true"><b>Ran out of memory</b><code>OOMKilled, exit code 137</code>The container went over its memory limit and was stopped. Raise the limit or use less.</button>
+    <button type="button" aria-pressed="false"><b>Image won’t download</b><code>ImagePullBackOff</code>Kubernetes cannot fetch the image. Check its name, its tag and the registry login.</button>
+  </div>
+  <p class="simnote">Move the light to search the cluster. This is a simulation; the app finds these problems in your own clusters.</p>
+</section>
+
+<section class="band dark" id="tour"><div class="in">
+  <div class="top"><h2>From “something is down” to a safe fix</h2><p class="lead">Four screens from the real app, showing sample data.</p></div>
+  <div class="steps" role="tablist" aria-label="Tour steps">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button">Spot it</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">Understand it</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" type="button">Read the logs</button>
+    <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1" type="button">Preview the change</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><div class="shot"><img src="assets/img/overview.png" width="1372" height="780" alt="Cluster overview: 2 of 3 nodes ready, CPU and memory per node, and 15 pods with one in CrashLoopBackOff and one pending."></div><p><b>Open a cluster and read one screen.</b> Here 13 pods are running, one is waiting and one keeps crashing.</p></div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="shot"><img loading="lazy" src="assets/img/map.png" width="1904" height="1041" alt="Live Map with the api deployment selected. A panel says no pods are ready and names the crash-looping container."></div><p><b>Select the red workload.</b> The Live Map dims the rest and names the container that keeps crashing.</p></div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="shot"><img loading="lazy" src="assets/img/logs.png" width="1140" height="790" alt="Logs panel streaming lines from three pods of the web deployment at the same time."></div><p><b>Follow a whole workload, not one pod.</b> Logs from up to 12 pods stream into one panel, and each line starts with its pod name.</p></div>
+  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="shot"><img loading="lazy" src="assets/img/review.png" width="968" height="700" alt="Review scale window: cluster, namespace and resource, with a diff that changes replicas from 3 to 4."></div><p><b>See the exact lines first.</b> The preview names the cluster and shows what will change. Nothing has been sent yet.</p></div>
+</div></section>
+
+<section class="band lit cut" id="safety"><div class="in">
+  <div class="top"><h2>Nothing changes until you say so</h2><p class="lead">Every change passes five checks. They run in the app’s core, so a hidden button is never the only protection. Try it.</p></div>
+  <div class="safe">
+    <div class="try">
+      <h3>Scale “web” from 3 to 4</h3>
+      <p>A simulation of the real flow.</p>
+      <button class="switch" id="readonly" type="button" role="switch" aria-checked="true">Read-only<i aria-hidden="true"></i></button>
+      <button class="btn main" id="scale" type="button">Scale to 4</button>
+      <p class="say" id="say" role="status">Read-only is on, as it is for every new cluster.</p>
+      <div class="btns" id="ask" hidden><button class="btn main" id="yes" type="button">Confirm</button><button class="btn line" id="no" type="button">Cancel</button></div>
+    </div>
+    <ol class="gates">
+      <li><svg aria-hidden="true"><use href="#hex"/></svg><div><h3>Write switch</h3><p>New clusters start read-only. That also blocks terminals and port forwarding.</p></div><em></em></li>
+      <li><svg aria-hidden="true"><use href="#hex"/></svg><div><h3>Your permissions</h3><p>The app asks Kubernetes whether your account may do this.</p></div><em></em></li>
+      <li><svg aria-hidden="true"><use href="#hex"/></svg><div><h3>Dry run</h3><p>The cluster checks the change without saving it.</p></div><em></em></li>
+      <li><svg aria-hidden="true"><use href="#hex"/></svg><div><h3>Exact difference</h3><p>You see the lines that change, and only those.</p><code class="diff"><span class="a">- replicas: 3</span><span class="b">+ replicas: 4</span></code></div><em></em></li>
+      <li><svg aria-hidden="true"><use href="#hex"/></svg><div><h3>Final confirmation</h3><p>A system window repeats the cluster, namespace and resource. Only your click sends it.</p></div><em></em></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band lit flush" id="features"><div class="in">
+  <div class="top"><h2>One window for the whole job</h2><p class="lead">Find the problem, read the evidence and make the fix without changing tools.</p></div>
+  <ol class="tour">
+    <li class="open"><button type="button" aria-expanded="true">Live Map</button><div class="body"><p>See how ingresses, services and workloads connect, across one cluster or many. Lines show the connections your setup expects; real traffic is not measured yet.</p><div class="shot"><img loading="lazy" src="assets/img/map-large.png" width="1904" height="1041" alt="Live Map showing 50 healthy workloads of one namespace as cards."></div></div></li>
+    <li><button type="button" aria-expanded="false">Connection help</button><div class="body"><p>When a cluster does not answer, you get numbered steps for the likely cause, such as an expired sign-in, a missing plugin or a bad certificate.</p><div class="shot"><img loading="lazy" src="assets/img/connect.png" width="740" height="360" alt="Cluster is unreachable, followed by four numbered steps and a Retry connection button."></div></div></li>
+    <li><button type="button" aria-expanded="false">GitOps warning</button><div class="body"><p>If Argo CD or Flux owns an object, the preview says so. You know your change may be undone before you make it.</p><div class="shot"><img loading="lazy" src="assets/img/gitops.png" width="968" height="796" alt="Change preview with a warning that Argo CD manages this deployment and can revert the change."></div></div></li>
+    <li><button type="button" aria-expanded="false">Blue-green updates <span class="beta">Beta</span></button><div class="body"><p>Start the new version beside the old one, switch traffic, and watch. If it fails, KubeLumen can switch back by itself.</p><div class="shot"><img loading="lazy" src="assets/img/bluegreen.png" width="1140" height="610" alt="Blue and green versions of the web deployment. Green is active and a Roll back to blue button is ready."></div></div></li>
+    <li><button type="button" aria-expanded="false">AI assistant <span class="beta">Beta</span></button><div class="body"><p>Bring your own key for OpenAI, Anthropic, Gemini or a compatible service. You see the exact data before it is sent. The assistant can only read.</p><div class="shot"><img loading="lazy" src="assets/img/assistant.png" width="820" height="500" alt="Sample assistant answer with a health summary, observations and three suggested next steps."></div></div></li>
+    <li><button type="button" aria-expanded="false">Monitoring in one step <span class="beta">Beta</span></button><div class="body"><p>Install Prometheus, Loki, Tempo and Grafana together to collect metrics, events, logs and traces. Remove them just as easily.</p><div class="shot"><img loading="lazy" src="assets/img/melt.png" width="1372" height="724" alt="Monitoring view with eight components, all marked Ready."></div></div></li>
+    <li><button type="button" aria-expanded="false">Built-in guide</button><div class="body"><p>28 ideas, 37 status labels and 20 step-by-step tasks in plain words. It works offline and needs no cluster.</p><div class="shot"><img loading="lazy" src="assets/img/guide.png" width="1372" height="842" alt="Guide view explaining cluster, node, namespace, pod, container and image in plain words."></div></div></li>
+  </ol>
+  <div class="also">
+    <div><h3>Everyday tools</h3><p>Terminal, port forwarding, YAML editing and a command palette on Ctrl K.</p></div>
+    <div><h3>Helm releases</h3><p>List, upgrade and roll back, with a preview first.</p></div>
+    <div><h3>Cost estimate</h3><p>Monthly cost per namespace in US dollars or rupiah, from prices you set.</p></div>
+    <div><h3>Big clusters</h3><p>Tables built for more than 5,000 pods, with live updates and custom resources.</p></div>
+  </div>
+</div></section>
+
+<section class="band cloud" id="cloud"><div class="in">
+  <div class="top"><h2>Speaks Huawei Cloud CCE and Alibaba Cloud ACK</h2><p class="lead">KubeLumen opens clusters from your kubeconfig file. On CCE and ACK, it also turns common errors into checks you can do in that cloud.</p></div>
+  <table>
+    <thead><tr><th scope="col">When this happens</th><th scope="col">On Huawei Cloud CCE</th><th scope="col">On Alibaba Cloud ACK</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">An image won’t download</th><td data-l="CCE">Check the SWR login, the tag in this region, and the path to the SWR endpoint.</td><td data-l="ACK">Check the ACR login, and use the registry-vpc address from inside the VPC.</td></tr>
+      <tr><th scope="row">A volume won’t attach</th><td data-l="CCE">Check the EVS type in this zone, your EVS quota and the everest driver.</td><td data-l="ACK">Check that the disk, NAS or OSS is in the same region and zone, and your quota.</td></tr>
+      <tr><th scope="row">No load balancer appears</th><td data-l="CCE">Check the ELB quota, dedicated or shared type, and the subnet.</td><td data-l="ACK">Check the CLB or ALB quota, the vSwitch, the EIP and Cloud Controller Manager.</td></tr>
+      <tr><th scope="row">Pods can’t get an IP</th><td data-l="CCE">Check free addresses in the subnet and the network interface quota of the server type.</td><td data-l="ACK">Check free addresses in the vSwitch and the Terway pod limit.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Cloud support is in beta. It follows each provider’s documentation and has passed simulated tests, but it has not been proven on live CCE or ACK accounts yet.</p>
+</div></section>
+
+<section class="band lit" id="status"><div class="in">
+  <div class="top"><h2>What works, and what is still early</h2><p class="lead">This is a beta. You should know what has been tested before you point it at a cluster that matters.</p></div>
+  <div class="state">
+    <div><h3>Tested on a real test cluster</h3><ul><li>Connecting in read-only mode</li><li>Applying YAML and editing network policies</li><li>Blue-green update with automatic rollback</li><li>Installing and removing monitoring</li></ul></div>
+    <div class="mid"><h3>Beta, use with care</h3><ul><li>AI assistant with real providers</li><li>CCE and ACK sign-in and error hints</li><li>Terminal, port forwarding, scaling, restarts and Helm changes</li><li>The Mac and Linux apps</li></ul></div>
+    <div class="no"><h3>Not there yet</h3><ul><li>Signed installers, so your system will warn you</li><li>Measured traffic on the Live Map</li><li>Automatic updates</li><li>Plugins</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band lit flush"><div class="in faq">
+  <h2>Questions people ask</h2>
+  <div>
+    <details open><summary>Is it free?</summary><p>Yes. The KubeLumen desktop app is free under the Apache 2.0 licence, for personal and company use.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. There is no sign-up and no login. You choose your kubeconfig file and start.</p></details>
+    <details><summary>Does it install anything in my cluster?</summary><p>Not by itself. Only the optional monitoring tools and the changes you confirm are added to a cluster.</p></details>
+    <details><summary>Does my data go to an AI company?</summary><p>Only if you set up the assistant, look at the preview and press Send. The app hides values that look like secrets first, but no filter catches everything, so read the preview.</p></details>
+    <details><summary>Does it work with EKS, GKE or my own cluster?</summary><p>KubeLumen uses the standard Kubernetes API and your kubeconfig, so it is not tied to one cloud. The extra cloud hints are for CCE and ACK only.</p></details>
+  </div>
+</div></section>
+
+<section class="band end">
+  <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe6ff"/></linearGradient></defs><path d="M322 232 1440-150V710L322 328Z" fill="url(#lg)"/><circle cx="196" cy="280" r="84" fill="#fff"/></svg>
+  <div class="in"><div><h2>Turn the light on</h2><p class="lead">Add one kubeconfig file. Your cluster stays read-only until you decide otherwise.</p><div class="btns"><a class="btn main" href="download.html">Get the beta</a></div></div></div>
+</section>
+</main>
+
+<footer class="foot"><div class="in">
+  <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
+  <div><b>Product</b><a href="index.html#features">Features</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
+  <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
+  <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
+</div></footer>
+<script src="config.js"></script><script src="js/site.js"></script><script src="js/beam.js"></script>
+</body>
+</html>
