@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<title>From a bad release to written proof</title>
+<meta name="description" content="One story in eight steps that shows how KubeLumen helps when a release goes wrong.">
+<meta property="og:title" content="From a bad release to written proof">
+<meta property="og:description" content="One story in eight steps that shows how KubeLumen helps when a release goes wrong.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kubelumen.andrekurnia.com/story.html">
+<meta property="og:image" content="https://kubelumen.andrekurnia.com/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kubelumen.andrekurnia.com/story.html">
+<meta name="theme-color" content="#0b1731">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/site.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="10 3 100 114"><path fill-rule="evenodd" d="M12.5 29.67 57.5 3.67a5 5 0 0 1 5 0l45 26a5 5 0 0 1 2.5 4.33v52a5 5 0 0 1-2.5 4.33l-45 26a5 5 0 0 1-5 0l-45-26A5 5 0 0 1 10 86V34a5 5 0 0 1 2.5-4.33ZM88.9 36.9l-32 13.7a1.5 1.5 0 0 0-.9 1.4v16a1.5 1.5 0 0 0 .9 1.4l32 13.7a1.5 1.5 0 0 0 2.1-1.4V38.3a1.5 1.5 0 0 0-2.1-1.4ZM50 60a13 13 0 1 1-26 0 13 13 0 0 1 26 0Z"/></symbol><symbol id="hex" viewBox="-2 -2 40 45"><path d="M18 0 36 10.4v20.8L18 41.6 0 31.2V10.4Z"/></symbol></svg>
+
+<header class="head"><div class="in">
+  <a class="logo" href="index.html" aria-label="KubeLumen home"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="features.html">Features</a><a href="story.html" aria-current="page">Story</a><a href="index.html#tour">Tour</a><a href="index.html#cloud">CCE and ACK</a><a href="security.html">Security</a>
+    <a data-repo hidden>GitHub</a>
+    <a class="btn main" href="download.html">Get the beta</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="dark story" id="story">
+  <section class="scene open" id="step-1"><div class="in"><div><h1>One bad release, eight steps</h1><p class="lead">A new version of a shop goes live, and customers cannot pay. This is how a team can find it, fix it and prove it with KubeLumen.</p><p class="small">The pictures come from different test runs, so names and times differ. Most of these features are still in development.</p></div>
+    <canvas class="lumi" data-lumi="hello" data-still="assets/lumi/hello.png" aria-hidden="true"></canvas></div></section>
+  <section class="scene" id="step-2"><div class="in"><div><h2>The change goes live</h2><p class="lead">Dawn follows it from the proposal to the running app. Everybody can see which version customers use now.</p><p><a href="dawn.html#live">More about Dawn</a></p></div>
+    <div class="shot"><img src="assets/img/live.png?v=1" width="1092" height="508" alt="An app in Dawn with three changes and the five stops of each."></div></div></section>
+  <section class="scene" id="step-3"><div class="in"><div><h2>You hear it first</h2><p class="lead">With alerts on, KubeLumen checks every two minutes while it is open. Many new problems arrive as one message.</p><p><a href="beacon.html#alerts">More about alerts</a></p></div>
+    <div class="shot"><img src="assets/img/alerts.png?v=1" width="738" height="440" alt="Alert settings with a switch for the cluster, quiet hours and hidden names."></div></div></section>
+  <section class="scene" id="step-4"><div class="in"><div><h2>You see what is wrong</h2><p class="lead">Beacon names the problem, shows the proof and suggests the next step. Two clusters have the same fault, so it is one line.</p><p><a href="beacon.html">More about Beacon</a></p></div>
+    <div class="shot"><img src="assets/img/problems.png?v=1" width="1186" height="552" alt="Beacon with a payment app whose image cannot be downloaded in two clusters."></div></div></section>
+  <section class="scene" id="step-5"><div class="in"><div><h2>You go back</h2><p class="lead">The check after the change says Worse. Press Go back, read the difference and confirm. Then wait for the word Fixed.</p><p><a href="dawn.html#back">More about going back</a></p></div>
+    <div class="shot"><img src="assets/img/goback.png?v=1" width="1424" height="640" alt="A bar says that an app got worse, with a Go back button next to it."></div></div></section>
+  <section class="scene" id="step-6"><div class="in"><div><h2>Not allowed? Ask</h2><p class="lead">Without the right to change production, you still prepare the fix and say why. A colleague with the right makes it.</p><p><a href="changes.html#ask">More about approvals</a></p></div>
+    <div class="shot"><img src="assets/img/ask.png?v=1" width="957" height="332" alt="The reason reads: customers cannot pay since this morning. Next to it is Ask for approval."></div></div></section>
+  <section class="scene" id="step-7"><div class="in"><div><h2>The fix lands in Git</h2><p class="lead">Argo CD could undo a change made by hand. KubeLumen proposes the same change as a pull request, and your team merges it.</p><p><a href="dawn.html#git">More about Git</a></p></div>
+    <div class="shot"><img src="assets/img/gitfix.png?v=1" width="960" height="542" alt="A preview warns that Argo CD can undo this change and offers to propose it in Git."></div></div></section>
+  <section class="scene" id="step-8"><div class="in"><div><h2>The proof is one page</h2><p class="lead">Who did it, when, what changed, how it went and how to undo it. Put it in the ticket and go home.</p><p><a href="changes.html#proof">More about proof</a></p><p class="btns gap"><a class="btn main" href="features.html">See every feature</a></p></div>
+    <div class="paper"><img src="assets/img/proof.png?v=1" width="900" height="908" alt="A proof page for one change, with hidden Secret values."></div></div></section>
+  <div class="turn" id="turn" hidden><div class="in"><button type="button" class="btn line" id="prev">Back</button><p id="where" role="status"></p><button type="button" class="btn line" id="full">Full screen</button><button type="button" class="btn main" id="next">Next</button></div></div>
+</div>
+</main>
+
+<footer class="foot"><div class="in">
+  <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
+  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="move.html">Ready to move?</a></div>
+  <div><b>Product</b><a href="features.html">All features</a><br><a href="story.html">Story</a><br><a href="index.html#lumi">Lumi</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
+  <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
+  <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
+</div></footer>
+<script src="config.js"></script><script src="js/lumi.js"></script><script src="js/site.js?v=2"></script><script src="js/features.js?v=1"></script>
+</body>
+</html>

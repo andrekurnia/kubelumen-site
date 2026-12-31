@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<title>Safe changes, approvals and proof</title>
+<meta name="description" content="See what a change does before you make it, ask for approval, and keep a readable page as proof.">
+<meta property="og:title" content="Safe changes, approvals and proof">
+<meta property="og:description" content="See what a change does before you make it, ask for approval, and keep a readable page as proof.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kubelumen.andrekurnia.com/changes.html">
+<meta property="og:image" content="https://kubelumen.andrekurnia.com/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kubelumen.andrekurnia.com/changes.html">
+<meta name="theme-color" content="#0b1731">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/site.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="10 3 100 114"><path fill-rule="evenodd" d="M12.5 29.67 57.5 3.67a5 5 0 0 1 5 0l45 26a5 5 0 0 1 2.5 4.33v52a5 5 0 0 1-2.5 4.33l-45 26a5 5 0 0 1-5 0l-45-26A5 5 0 0 1 10 86V34a5 5 0 0 1 2.5-4.33ZM88.9 36.9l-32 13.7a1.5 1.5 0 0 0-.9 1.4v16a1.5 1.5 0 0 0 .9 1.4l32 13.7a1.5 1.5 0 0 0 2.1-1.4V38.3a1.5 1.5 0 0 0-2.1-1.4ZM50 60a13 13 0 1 1-26 0 13 13 0 0 1 26 0Z"/></symbol><symbol id="hex" viewBox="-2 -2 40 45"><path d="M18 0 36 10.4v20.8L18 41.6 0 31.2V10.4Z"/></symbol></svg>
+
+<header class="head"><div class="in">
+  <a class="logo" href="index.html" aria-label="KubeLumen home"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="features.html" aria-current="true">Features</a><a href="story.html">Story</a><a href="index.html#tour">Tour</a><a href="index.html#cloud">CCE and ACK</a><a href="security.html">Security</a>
+    <a data-repo hidden>GitHub</a>
+    <a class="btn main" href="download.html">Get the beta</a>
+  </nav>
+</div></header>
+
+<nav class="hop" aria-label="Features"><div class="in"><a href="beacon.html">Beacon</a><a href="dawn.html">Dawn</a><a href="vigil.html">Vigil</a><a href="spectrum.html">Spectrum</a><a href="changes.html" aria-current="page">Changes</a><a href="move.html">Ready to move?</a></div></nav>
+<main id="main">
+<section class="dark page"><div class="in top">
+  <h1>Know before. Prove after.</h1>
+  <p class="lead">Every change starts with a preview and ends with your confirmation. The new record keeps who did what, so nobody has to remember it.</p>
+</div></section>
+<section class="band lit"><div class="in chaps">
+  <article class="chap"><div><h2>See the exact lines</h2><p>The preview names the cluster and the app, shows only the lines that change, and asks Kubernetes to check them first.</p><p>It expires after two minutes, so nobody confirms an old picture.</p></div>
+    <div class="shot"><img loading="lazy" src="assets/img/review.png?v=2" width="976" height="705" alt="Preview for scaling the web app from 3 to 4 copies, with the two lines that change."></div></article>
+  <article class="chap" id="delete"><div><h2>Look before you delete</h2><p><span class="beta">In development</span></p><p>One namespace can hold a whole shop. The preview counts everything that disappears, names the data that is lost for good and lists the apps that stop working.</p></div>
+    <div class="shot"><img loading="lazy" src="assets/img/delete.png?v=1" width="950" height="445" alt="Delete preview: the namespace shop and 25 other objects disappear, and the data in one volume is lost for good."></div></article>
+  <article class="chap" id="ask"><div><h2>Ask someone who may</h2><p><span class="beta">In development</span></p><p>You can prepare a change that you are not allowed to make. Write why it is needed and ask for approval.</p><p>A colleague with the right sees a fresh preview, then makes the change or declines it with a reason.</p></div>
+    <div class="shot"><img loading="lazy" src="assets/img/ask.png?v=1" width="957" height="332" alt="A person writes why the change is needed and presses Ask for approval."></div></article>
+  <article class="chap" id="proof"><div><h2>One page for each change</h2><p><span class="beta">In development</span></p><p>Save a change as a page that anyone can read: who, when, before and after, how it went and how to undo it.</p><p>Values of Secrets are never in it. Attach it to a ticket or an audit file.</p></div>
+    <div class="paper"><img loading="lazy" src="assets/img/proof.png?v=1" width="900" height="908" alt="Proof page for a changed Secret value, with who and when, how to undo it, and hidden values before and after."></div></article>
+  <article class="chap"><div><h2>A list of what you did</h2><p><span class="beta">In development</span></p><p>Changes and approvals keeps the last 2,000 changes made with your KubeLumen. Search them, or save them as a table.</p></div>
+    <div class="shot"><img loading="lazy" src="assets/img/record.png?v=1" width="957" height="246" alt="The change record shows who went back to an earlier version, who asked for it and why."></div></article>
+</div></section>
+<section class="band dark"><div class="in">
+  <h2>What this does not do</h2>
+  <div class="rows night">
+    <div><h3>Replace the audit log</h3><p>The record holds only changes made with your KubeLumen, and a person can edit a saved page. The audit log of the cluster is the independent source.</p></div>
+    <div><h3>Undo a delete</h3><p>KubeLumen cannot bring deleted objects or data back. That is why the preview comes first.</p></div>
+    <div><h3>Force an approval</h3><p>Someone who already has the right can still make a change without asking. Kubernetes rights are the real protection.</p></div>
+    <div><h3>Cover every tool yet</h3><p>Approvals and proof pages do not work for Helm, blue-green updates and the monitoring setup yet.</p></div>
+  </div>
+</div></section>
+<section class="onward"><div class="band-in"><a href="move.html"><span><small>Next: Ready to move?</small><b>Plan a move</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></section>
+</main>
+
+<footer class="foot"><div class="in">
+  <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
+  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="move.html">Ready to move?</a></div>
+  <div><b>Product</b><a href="features.html">All features</a><br><a href="story.html">Story</a><br><a href="index.html#lumi">Lumi</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
+  <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
+  <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
+</div></footer>
+<script src="config.js"></script><script src="js/site.js?v=2"></script><script src="js/features.js?v=1"></script>
+</body>
+</html>

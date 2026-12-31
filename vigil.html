@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<title>Vigil: find risky Kubernetes settings</title>
+<meta name="description" content="Vigil checks 16 settings in your cluster, explains the risk in plain words and says how to fix it.">
+<meta property="og:title" content="Vigil: find risky Kubernetes settings">
+<meta property="og:description" content="Vigil checks 16 settings in your cluster, explains the risk in plain words and says how to fix it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kubelumen.andrekurnia.com/vigil.html">
+<meta property="og:image" content="https://kubelumen.andrekurnia.com/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kubelumen.andrekurnia.com/vigil.html">
+<meta name="theme-color" content="#0b1731">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/site.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="10 3 100 114"><path fill-rule="evenodd" d="M12.5 29.67 57.5 3.67a5 5 0 0 1 5 0l45 26a5 5 0 0 1 2.5 4.33v52a5 5 0 0 1-2.5 4.33l-45 26a5 5 0 0 1-5 0l-45-26A5 5 0 0 1 10 86V34a5 5 0 0 1 2.5-4.33ZM88.9 36.9l-32 13.7a1.5 1.5 0 0 0-.9 1.4v16a1.5 1.5 0 0 0 .9 1.4l32 13.7a1.5 1.5 0 0 0 2.1-1.4V38.3a1.5 1.5 0 0 0-2.1-1.4ZM50 60a13 13 0 1 1-26 0 13 13 0 0 1 26 0Z"/></symbol><symbol id="hex" viewBox="-2 -2 40 45"><path d="M18 0 36 10.4v20.8L18 41.6 0 31.2V10.4Z"/></symbol></svg>
+
+<header class="head"><div class="in">
+  <a class="logo" href="index.html" aria-label="KubeLumen home"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="features.html" aria-current="true">Features</a><a href="story.html">Story</a><a href="index.html#tour">Tour</a><a href="index.html#cloud">CCE and ACK</a><a href="security.html">Security</a>
+    <a data-repo hidden>GitHub</a>
+    <a class="btn main" href="download.html">Get the beta</a>
+  </nav>
+</div></header>
+
+<nav class="hop" aria-label="Features"><div class="in"><a href="beacon.html">Beacon</a><a href="dawn.html">Dawn</a><a href="vigil.html" aria-current="page">Vigil</a><a href="spectrum.html">Spectrum</a><a href="changes.html">Changes</a><a href="move.html">Ready to move?</a></div></nav>
+<main id="main">
+<section class="dark page"><div class="in top">
+  <h1>Is this set up safely?</h1>
+  <p class="lead">Vigil runs 16 checks on the settings in your cluster. It says what could happen, how to fix it and where to start. <span class="beta">In development</span></p>
+</div></section>
+<section class="dark band flush"><div class="in">
+  <div class="top"><h2>Make this app unsafe</h2><p class="lead">Turn the settings on and off, and watch what Vigil would say about them.</p></div>
+  <div class="lab" id="lab" hidden>
+    <div class="flips" role="group" aria-label="Risky settings">
+      <button type="button" role="switch" class="switch" data-flip="priv" aria-checked="true">Full rights on the node<i aria-hidden="true"></i></button>
+      <button type="button" role="switch" class="switch" data-flip="root" aria-checked="false">Run as root<i aria-hidden="true"></i></button>
+      <button type="button" role="switch" class="switch" data-flip="pass" aria-checked="true">Password in the file<i aria-hidden="true"></i></button>
+      <button type="button" role="switch" class="switch" data-flip="tag" aria-checked="false">No fixed version<i aria-hidden="true"></i></button>
+      <pre id="lab-yaml" aria-label="Settings of the sample app"></pre>
+    </div>
+    <div class="found"><p id="lab-say" role="status"></p><ul id="lab-list"></ul></div>
+  </div>
+  <p class="small gap">A simulation of four of the 16 checks, based on the texts of the real app.</p>
+</div></section>
+<section class="band lit"><div class="in chaps">
+  <article class="chap"><div><h2>The serious ones first</h2><p>The list starts with full access to the node, databases that can be reached from outside, apps with admin rights and access without signing in.</p><p>Each finding opens the place where you can fix it, with the normal preview.</p></div>
+    <div class="shot"><img loading="lazy" src="assets/img/vigil.png?v=1" width="1000" height="748" alt="Vigil with five serious problems in an unsafe sample app. The first one explains full access to the node and how to fix it."></div></article>
+  <article class="chap" id="scans"><div><h2>All your scanners in one list</h2><p>Vigil also shows what other tools found, and how old each result is.</p><ul class="pts"><li>Known weaknesses in images, from Trivy Operator</li><li>Files from tools such as Semgrep, CodeQL and ZAP</li><li>GitHub code scanning</li><li>GitLab security jobs</li></ul><p>A repository without a scan never looks like one without risks.</p></div>
+    <div class="shot"><img loading="lazy" src="assets/img/scans.png?v=1" width="992" height="690" alt="Vigil with a serious problem found by CodeQL and a warning that another result is 40 days old."></div></article>
+  <article class="chap"><div><h2>Stop a risk before it starts</h2><p>The same checks run when you edit or apply YAML. The preview names each risk that your change would add.</p><p>It informs you and never blocks you.</p></div>
+    <figure class="note"><b>This change adds a risk</b><span>Runs as root. If someone breaks out of the container, they are root on the node too.</span><ul><li>Medium</li></ul><figcaption>An example of the warning, not a screenshot.</figcaption></figure></article>
+</div></section>
+<section class="band dark"><div class="in">
+  <h2>What Vigil does not do</h2>
+  <div class="rows night">
+    <div><h3>Notice an attack</h3><p>It reads settings. Watching for attackers is the job of a security monitoring tool.</p></div>
+    <div><h3>Scan code or images by itself</h3><p>It shows the results of the scanners you already use.</p></div>
+    <div><h3>Prove that you are safe</h3><p>No finding means that these checks found nothing. It does not mean that there is no risk.</p></div>
+    <div><h3>Check every kind of change</h3><p>Previews for Helm and blue-green updates do not run these checks yet.</p></div>
+  </div>
+  <p class="small gap">GitHub asks for a paid product before it scans private repositories. Results from GitHub and GitLab were tested with stand-in servers only.</p>
+</div></section>
+<section class="onward"><div class="band-in"><a href="spectrum.html"><span><small>Next: Spectrum</small><b>See the connections</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></section>
+</main>
+
+<footer class="foot"><div class="in">
+  <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
+  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="move.html">Ready to move?</a></div>
+  <div><b>Product</b><a href="features.html">All features</a><br><a href="story.html">Story</a><br><a href="index.html#lumi">Lumi</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
+  <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
+  <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
+</div></footer>
+<script src="config.js"></script><script src="js/site.js?v=2"></script><script src="js/features.js?v=1"></script>
+</body>
+</html>
