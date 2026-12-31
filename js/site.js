@@ -33,21 +33,6 @@
   const mine = os && $(`[data-os="${os}"]`);
   if (mine) { mine.classList.add('you'); $('.small', mine).textContent += ' This looks like your system.'; }
 
-  /* Walkthrough tabs */
-  const tabs = $$('.steps [role=tab]');
-  const pick = i => tabs.forEach((t, n) => {
-    t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = n !== i;
-  });
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => pick(i));
-    t.addEventListener('keydown', e => {
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault(); const n = (to + tabs.length) % tabs.length; pick(n); tabs[n].focus();
-    });
-  });
-
   /* Feature list: one open at a time */
   const items = $$('.tour li');
   items.forEach(li => $('button', li).addEventListener('click', () => {

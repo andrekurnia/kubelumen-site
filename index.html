@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,17 +55,17 @@
 </section>
 
 <section class="band dark" id="tour"><div class="in">
-  <div class="top"><h2>From “something is down” to a safe fix</h2><p class="lead">Four screens from the real app, showing sample data.</p></div>
-  <div class="steps" role="tablist" aria-label="Tour steps">
-    <button role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button">Spot it</button>
-    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">Understand it</button>
-    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" type="button">Read the logs</button>
-    <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1" type="button">Preview the change</button>
+  <div class="top"><h2>From “something is down” to a safe fix</h2><p class="lead">Something in this cluster is broken. Click around, find it and fix it. This is a small working copy of the app with sample data, so you can’t break anything real.</p></div>
+  <div class="steps" id="steps" role="group" aria-label="Tour steps" hidden>
+    <button data-step="1" aria-pressed="true" type="button">Spot it</button>
+    <button data-step="2" aria-pressed="false" type="button">Understand it</button>
+    <button data-step="3" aria-pressed="false" type="button">Read the logs</button>
+    <button data-step="4" aria-pressed="false" type="button">Preview the change</button>
+    <button class="again" data-step="0" type="button">Start again</button>
   </div>
-  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><div class="shot"><img src="assets/img/overview.png?v=2" width="1440" height="818" alt="Daylight, the cluster overview: 2 of 3 nodes ready, CPU and memory per node, and 15 pods with one in CrashLoopBackOff and one pending."></div><p><b>Open a cluster and read one screen.</b> Here 13 pods are running, one is waiting and one keeps crashing.</p></div>
-  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="shot"><img loading="lazy" src="assets/img/map.png?v=2" width="1904" height="1040" alt="Live Map with the api deployment selected. A panel says no pods are ready and names the crash-looping container."></div><p><b>Select the red workload.</b> The Live Map dims the rest and names the container that keeps crashing.</p></div>
-  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="shot"><img loading="lazy" src="assets/img/logs.png?v=2" width="1136" height="787" alt="Logs panel streaming lines from three pods of the web deployment at the same time."></div><p><b>Follow a whole workload, not one pod.</b> Logs from up to 12 pods stream into one panel, and each line starts with its pod name.</p></div>
-  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="shot"><img loading="lazy" src="assets/img/review.png?v=2" width="976" height="705" alt="Review scale window: cluster, namespace and resource, with a diff that changes replicas from 3 to 4."></div><p><b>See the exact lines first.</b> The preview names the cluster and shows what will change. Nothing has been sent yet.</p></div>
+  <div class="demo" id="demo" role="group" aria-label="Interactive demo of KubeLumen"><img src="assets/img/overview.png?v=2" width="1440" height="818" alt="Daylight, the cluster overview, with nodes, CPU and memory, and pods by status."></div>
+  <p class="tale" id="tale" role="status"></p>
+  <p class="small">This demo runs in your browser and connects to nothing. It is simpler than the real app. The Live Map is still in development.</p>
 </div></section>
 
 <section class="band lit cut" id="safety"><div class="in">
@@ -194,6 +194,6 @@
   <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
   <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
 </div></footer>
-<script src="config.js"></script><script src="js/lumi.js"></script><script src="js/light.js"></script><script src="js/site.js"></script><script src="js/beam.js"></script>
+<script src="config.js"></script><script src="js/lumi.js"></script><script src="js/light.js"></script><script src="js/site.js?v=2"></script><script src="js/beam.js"></script><script src="js/tour.js?v=1"></script>
 </body>
 </html>
