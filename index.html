@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,10 +62,10 @@
     <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" type="button">Read the logs</button>
     <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1" type="button">Preview the change</button>
   </div>
-  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><div class="shot"><img src="assets/img/overview.png" width="1372" height="780" alt="Cluster overview: 2 of 3 nodes ready, CPU and memory per node, and 15 pods with one in CrashLoopBackOff and one pending."></div><p><b>Open a cluster and read one screen.</b> Here 13 pods are running, one is waiting and one keeps crashing.</p></div>
-  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="shot"><img loading="lazy" src="assets/img/map.png" width="1904" height="1041" alt="Live Map with the api deployment selected. A panel says no pods are ready and names the crash-looping container."></div><p><b>Select the red workload.</b> The Live Map dims the rest and names the container that keeps crashing.</p></div>
-  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="shot"><img loading="lazy" src="assets/img/logs.png" width="1140" height="790" alt="Logs panel streaming lines from three pods of the web deployment at the same time."></div><p><b>Follow a whole workload, not one pod.</b> Logs from up to 12 pods stream into one panel, and each line starts with its pod name.</p></div>
-  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="shot"><img loading="lazy" src="assets/img/review.png" width="968" height="700" alt="Review scale window: cluster, namespace and resource, with a diff that changes replicas from 3 to 4."></div><p><b>See the exact lines first.</b> The preview names the cluster and shows what will change. Nothing has been sent yet.</p></div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><div class="shot"><img src="assets/img/overview.png?v=2" width="1440" height="818" alt="Daylight, the cluster overview: 2 of 3 nodes ready, CPU and memory per node, and 15 pods with one in CrashLoopBackOff and one pending."></div><p><b>Open a cluster and read one screen.</b> Here 13 pods are running, one is waiting and one keeps crashing.</p></div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="shot"><img loading="lazy" src="assets/img/map.png?v=2" width="1904" height="1040" alt="Live Map with the api deployment selected. A panel says no pods are ready and names the crash-looping container."></div><p><b>Select the red workload.</b> The Live Map dims the rest and names the container that keeps crashing.</p></div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="shot"><img loading="lazy" src="assets/img/logs.png?v=2" width="1136" height="787" alt="Logs panel streaming lines from three pods of the web deployment at the same time."></div><p><b>Follow a whole workload, not one pod.</b> Logs from up to 12 pods stream into one panel, and each line starts with its pod name.</p></div>
+  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="shot"><img loading="lazy" src="assets/img/review.png?v=2" width="976" height="705" alt="Review scale window: cluster, namespace and resource, with a diff that changes replicas from 3 to 4."></div><p><b>See the exact lines first.</b> The preview names the cluster and shows what will change. Nothing has been sent yet.</p></div>
 </div></section>
 
 <section class="band lit cut" id="safety"><div class="in">
@@ -92,19 +92,39 @@
 <section class="band lit flush" id="features"><div class="in">
   <div class="top"><h2>One window for the whole job</h2><p class="lead">Find the problem, read the evidence and make the fix without changing tools.</p></div>
   <ol class="tour">
-    <li class="open"><button type="button" aria-expanded="true">Live Map</button><div class="body"><p>See how ingresses, services and workloads connect, across one cluster or many. Lines show the connections your setup expects; real traffic is not measured yet.</p><div class="shot"><img loading="lazy" src="assets/img/map-large.png" width="1904" height="1041" alt="Live Map showing 50 healthy workloads of one namespace as cards."></div></div></li>
-    <li><button type="button" aria-expanded="false">Connection help</button><div class="body"><p>When a cluster does not answer, you get numbered steps for the likely cause, such as an expired sign-in, a missing plugin or a bad certificate.</p><div class="shot"><img loading="lazy" src="assets/img/connect.png" width="740" height="360" alt="Cluster is unreachable, followed by four numbered steps and a Retry connection button."></div></div></li>
-    <li><button type="button" aria-expanded="false">GitOps warning</button><div class="body"><p>If Argo CD or Flux owns an object, the preview says so. You know your change may be undone before you make it.</p><div class="shot"><img loading="lazy" src="assets/img/gitops.png" width="968" height="796" alt="Change preview with a warning that Argo CD manages this deployment and can revert the change."></div></div></li>
-    <li><button type="button" aria-expanded="false">Blue-green updates <span class="beta">Beta</span></button><div class="body"><p>Start the new version beside the old one, switch traffic, and watch. If it fails, KubeLumen can switch back by itself.</p><div class="shot"><img loading="lazy" src="assets/img/bluegreen.png" width="1140" height="610" alt="Blue and green versions of the web deployment. Green is active and a Roll back to blue button is ready."></div></div></li>
-    <li><button type="button" aria-expanded="false">Lumi, the AI assistant <span class="beta">Beta</span></button><div class="body"><p>Bring your own key for OpenAI, Anthropic, Gemini or a compatible service. You see the exact data before it is sent. Lumi can only read.</p><div class="shot"><img loading="lazy" src="assets/img/assistant.png" width="820" height="500" alt="Sample assistant answer with a health summary, observations and three suggested next steps."></div></div></li>
-    <li><button type="button" aria-expanded="false">Monitoring in one step <span class="beta">Beta</span></button><div class="body"><p>Install Prometheus, Loki, Tempo and Grafana together to collect metrics, events, logs and traces. Remove them just as easily.</p><div class="shot"><img loading="lazy" src="assets/img/melt.png" width="1372" height="724" alt="Monitoring view with eight components, all marked Ready."></div></div></li>
-    <li><button type="button" aria-expanded="false">Built-in guide</button><div class="body"><p>28 ideas, 37 status labels and 20 step-by-step tasks in plain words. It works offline and needs no cluster.</p><div class="shot"><img loading="lazy" src="assets/img/guide.png" width="1372" height="842" alt="Guide view explaining cluster, node, namespace, pod, container and image in plain words."></div></div></li>
+    <li class="open"><button type="button" aria-expanded="true">Live Map <span class="beta">In development</span></button><div class="body"><p>See how ingresses, services and workloads connect, in one cluster or across several. With the monitoring tools and an optional agent, lines also show real traffic, delay and an estimate of what the data costs. Without them, lines show the connections your setup expects.</p><div class="shot"><img loading="lazy" src="assets/img/map-large.png?v=2" width="1904" height="1041" alt="Live Map showing 50 healthy workloads of one namespace as cards."></div></div></li>
+    <li><button type="button" aria-expanded="false">Timeline <span class="beta">In development</span></button><div class="body"><p>It works again now, but what happened at 02:14? Click a moment to see the changes, events, logs and numbers around it. Each entry says how sure the link is. KubeLumen does not guess the cause.</p><div class="shot moment"><h3>api, around 02:14</h3><table>
+      <thead><tr><th scope="col">Time</th><th scope="col">What happened</th><th scope="col">How sure</th></tr></thead>
+      <tbody>
+        <tr><td>02:12</td><td><b>A new version started</b>The image of api changed.</td><td><em>Same object</em></td></tr>
+        <tr><td>02:13</td><td><b>Memory went up fast</b>It came close to the limit.</td><td><em>Same object</em></td></tr>
+        <tr><td>02:14</td><td><b>The container was stopped</b>Kubernetes gives the reason: OOMKilled.</td><td><em>Linked</em></td></tr>
+        <tr><td>02:14</td><td><b>web had failed requests</b>web calls api.</td><td><em>Connected service</em></td></tr>
+        <tr><td>02:15</td><td><b>A backup job started</b>It may have nothing to do with it.</td><td><em>Nearby</em></td></tr>
+      </tbody></table><p>An illustration with sample data, not a screenshot.</p></div></div></li>
+    <li><button type="button" aria-expanded="false">Connection help</button><div class="body"><p>When a cluster does not answer, you get numbered steps for the likely cause, such as an expired sign-in, a missing plugin or a bad certificate.</p><div class="shot"><img loading="lazy" src="assets/img/connect.png?v=2" width="740" height="360" alt="Cluster is unreachable, followed by four numbered steps and a Retry connection button."></div></div></li>
+    <li><button type="button" aria-expanded="false">GitOps warning</button><div class="body"><p>If Argo CD or Flux owns an object, the preview says so. You know your change may be undone before you make it.</p><div class="shot"><img loading="lazy" src="assets/img/gitops.png?v=2" width="976" height="802" alt="Change preview with a warning that Argo CD manages this deployment and can revert the change."></div></div></li>
+    <li><button type="button" aria-expanded="false">Blue-green updates <span class="beta">Beta</span></button><div class="body"><p>Start the new version beside the old one, switch traffic, and watch. If it fails, KubeLumen can switch back by itself.</p><div class="shot"><img loading="lazy" src="assets/img/bluegreen.png?v=2" width="1136" height="608" alt="Blue and green versions of the web deployment. Green is active and a Roll back to blue button is ready."></div></div></li>
+    <li><button type="button" aria-expanded="false">Lumi, the AI assistant <span class="beta">Beta</span></button><div class="body"><p>Bring your own key for OpenAI, Anthropic, Gemini or a compatible service, or use a model on your own computer. You see the exact data before it is sent. Lumi can only read.</p><div class="shot"><img loading="lazy" src="assets/img/assistant.png?v=2" width="992" height="605" alt="Sample assistant answer with a health summary, observations and three suggested next steps."></div></div></li>
+    <li><button type="button" aria-expanded="false">Monitoring in one step <span class="beta">Beta</span></button><div class="body"><p>Install nine parts together, with Prometheus, Loki, Tempo and Grafana among them, to collect metrics, events, logs and traces. Pick a size and keep the data for 1 to 30 days. Remove them just as easily.</p><div class="shot"><img loading="lazy" src="assets/img/melt.png?v=2" width="1372" height="724" alt="Setup page in Spectrum with nine monitoring parts, all marked Ready, and an update available for each."></div></div></li>
+    <li><button type="button" aria-expanded="false">Built-in guide</button><div class="body"><p>29 ideas, 37 status labels and 21 step-by-step tasks in plain words. It works offline and needs no cluster.</p><div class="shot"><img loading="lazy" src="assets/img/guide.png?v=2" width="1372" height="842" alt="Guide view explaining cluster, node, namespace, pod, container and image in plain words."></div></div></li>
   </ol>
   <div class="also">
     <div><h3>Everyday tools</h3><p>Terminal, port forwarding, YAML editing and a command palette on Ctrl K.</p></div>
     <div><h3>Helm releases</h3><p>List, upgrade and roll back, with a preview first.</p></div>
     <div><h3>Cost estimate</h3><p>Monthly cost per namespace in US dollars or rupiah, from prices you set.</p></div>
     <div><h3>Big clusters</h3><p>Tables built for more than 5,000 pods, with live updates and custom resources.</p></div>
+  </div>
+  <div class="names">
+    <h3>The names you will see in the app</h3>
+    <dl>
+      <div><dt>Daylight</dt><dd>Overview</dd></div>
+      <div><dt>Lantern</dt><dd>Explorer</dd></div>
+      <div><dt>Beacon</dt><dd>Problems</dd></div>
+      <div><dt>Spectrum</dt><dd>Live Map, health, logs, events, traces</dd></div>
+      <div><dt>Meter</dt><dd>Cost estimate</dd></div>
+      <div><dt>Lumi</dt><dd>AI assistant</dd></div>
+    </dl>
   </div>
 </div></section>
 
@@ -127,7 +147,7 @@
 </div></section>
 
 <section class="band cloud" id="cloud"><div class="in">
-  <div class="top"><h2>Speaks Huawei Cloud CCE and Alibaba Cloud ACK</h2><p class="lead">KubeLumen opens clusters from your kubeconfig file. On CCE and ACK, it also turns common errors into checks you can do in that cloud.</p></div>
+  <div class="top"><h2>Speaks Huawei Cloud CCE and Alibaba Cloud ACK</h2><p class="lead">Add a kubeconfig, or let KubeLumen find your clusters through the cloud tool you are already signed in to. It also turns common errors into checks you can do in that cloud.</p></div>
   <table>
     <thead><tr><th scope="col">When this happens</th><th scope="col">On Huawei Cloud CCE</th><th scope="col">On Alibaba Cloud ACK</th></tr></thead>
     <tbody>
@@ -145,7 +165,8 @@
   <div class="state">
     <div><h3>Tested on a real test cluster</h3><ul><li>Connecting in read-only mode</li><li>Applying YAML and editing network policies</li><li>Blue-green update with automatic rollback</li><li>Installing and removing monitoring</li></ul></div>
     <div class="mid"><h3>Beta, use with care</h3><ul><li>AI assistant with real providers</li><li>CCE and ACK sign-in and error hints</li><li>Terminal, port forwarding, scaling, restarts and Helm changes</li><li>The Mac and Linux apps</li></ul></div>
-    <div class="no"><h3>Not there yet</h3><ul><li>Signed installers, so your system will warn you</li><li>Measured traffic on the Live Map</li><li>Automatic updates</li><li>Plugins</li></ul></div>
+    <div class="mid"><h3>In development</h3><ul><li>Live Map, with real traffic, delay and data cost</li><li>Spectrum: health, timeline, logs, events and traces</li><li>Adding a cluster by pasting its kubeconfig</li><li>This newest code has not had a full test run yet</li></ul></div>
+    <div class="no"><h3>Not there yet</h3><ul><li>A public download</li><li>Signed installers, so your system will warn you</li><li>Automatic updates</li><li>Plugins</li></ul></div>
   </div>
 </div></section>
 
@@ -153,9 +174,9 @@
   <h2>Questions people ask</h2>
   <div>
     <details open><summary>Is it free?</summary><p>Yes. The KubeLumen desktop app is free under the Apache 2.0 licence, for personal and company use.</p></details>
-    <details><summary>Do I need an account?</summary><p>No. There is no sign-up and no login. You choose your kubeconfig file and start.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. There is no sign-up and no login. You choose your kubeconfig file, or paste its text, and start.</p></details>
     <details><summary>Does it install anything in my cluster?</summary><p>Not by itself. Only the optional monitoring tools and the changes you confirm are added to a cluster.</p></details>
-    <details><summary>Does my data go to an AI company?</summary><p>Only if you set up the assistant, look at the preview and press Send. The app hides values that look like secrets first, but no filter catches everything, so read the preview.</p></details>
+    <details><summary>Does my data go to an AI company?</summary><p>Only if you set up the assistant, look at the preview and press Send. The app hides values that look like secrets first, but no filter catches everything, so read the preview. With a model on your own computer, nothing goes to an AI company.</p></details>
     <details><summary>Does it work with EKS, GKE or my own cluster?</summary><p>KubeLumen uses the standard Kubernetes API and your kubeconfig, so it is not tied to one cloud. The extra cloud hints are for CCE and ACK only.</p></details>
   </div>
 </div></section>
@@ -163,7 +184,7 @@
 <section class="band end">
   <canvas class="lumi" id="keeper" data-still="assets/lumi/idle.png" aria-hidden="true"></canvas>
   <canvas id="light" aria-hidden="true"></canvas>
-  <div class="in"><div><h2>Turn the light on</h2><p class="lead">Add one kubeconfig file. Your cluster stays read-only until you decide otherwise.</p><div class="btns"><a class="btn main" href="download.html">Get the beta</a></div></div></div>
+  <div class="in"><div><h2>Turn the light on</h2><p class="lead">Add one kubeconfig. Your cluster stays read-only until you decide otherwise.</p><div class="btns"><a class="btn main" href="download.html">Get the beta</a></div></div></div>
 </section>
 </main>
 

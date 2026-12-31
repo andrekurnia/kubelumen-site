@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b1731">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +34,9 @@
 <section class="dark band flush"><div class="in">
   <div class="flow">
     <div class="home"><h3>Stays on your computer</h3><ul>
-      <li><b>Kubeconfig files</b>Read where they are, never copied.</li>
+      <li><b>Kubeconfig files you choose</b>Read where they are, never copied.</li>
+      <li><b>Kubeconfig text you paste</b>Saved in a private file that only your user can read. It is not encrypted. It is deleted when you remove the cluster.</li>
+      <li><b>Kubeconfig files from CCE or ACK sign-in</b>Saved in a private folder that only your user can read. Deleted when you remove the last cluster that uses them.</li>
       <li><b>Tokens and certificates</b>Kept in the app’s core, away from the screens you see.</li>
       <li><b>Secret values</b>Masked until you reveal them, and never written to logs.</li>
       <li><b>Your settings and prices</b>Saved in a local file with no passwords in it.</li></ul></div>
@@ -60,6 +62,9 @@
   <div class="rows">
     <div><h3>Installers are not signed</h3><p>Your system cannot confirm who made the file. Signing is planned.</p></div>
     <div><h3>Secret hiding is not perfect</h3><p>The assistant removes values that look like passwords or keys, but unusual formats can pass. Read the preview before you send it.</p></div>
+    <div><h3>The newest features are the least tested</h3><p>Spectrum and pasted kubeconfigs are still in development. This code has not had a full test run or a security review yet, so try it on a test cluster.</p></div>
+    <div><h3>Monitoring data needs care</h3><p>The optional monitoring tools keep logs and numbers from every namespace in one place. KubeLumen checks what you may read before it shows anything. A person who can reach those tools directly can read all of it.</p></div>
+    <div><h3>The map agent needs strong rights</h3><p>To measure real traffic, an optional agent runs as root on your nodes with extra Linux permissions. It is off by default, and you see every permission before you install it.</p></div>
     <div><h3>Limited testing on live systems</h3><p>Automatic tests run on a small real cluster. CCE and ACK accounts and very large clusters have not been tested live.</p></div>
     <div><h3>The Docker version is less protected</h3><p>Inside a container, one layer of the browser sandbox is off. Use the desktop app if you can, and never open the container’s port to the internet.</p></div>
   </div>
