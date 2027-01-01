@@ -98,6 +98,55 @@
     show(buttons[0]);
   }
 
+  /* Move plan: six steps, each with a check and a way back */
+  const trail = $('#trail');
+  if (trail) {
+    const steps = [
+      ['You work through a short list, such as a fixed version for the image, and tick what is done.', 'The list shows what is still open.', 'Nothing has changed yet, so there is nothing to take back.'],
+      ['You choose the cluster, read the preview and confirm. The old app keeps running.', 'The page says when the new app is ready.', 'Remove the new copy. The old app never stopped.'],
+      ['KubeLumen asks the old and the new app for the same pages, up to eight.', 'Each page says Same, Look at it or Different.', 'Remove the new copy. Nobody uses it yet.'],
+      ['You copy the files with the commands on the page, while nobody works in the old app.', 'You open the new app and look if everything is there.', 'Remove the new copy. The old files are still in their place.'],
+      ['You point the DNS name or the proxy to the new app. Only now do people notice something.', 'You confirm that people use the new one.', 'Point the name back to the old app, which still runs. Files saved in the new app since then are only there.'],
+      ['You wait a few days, then stop the old app. Do not delete it yet.', 'You make sure that it does not start again by itself.', 'Start the old app again, then send people back to it.']
+    ];
+    const buttons = $$('[data-step]', trail), says = ['#trail-do', '#trail-check', '#trail-back'].map(id => $(id));
+    const show = b => {
+      const at = +b.dataset.step;
+      press(buttons, b);
+      buttons.forEach((x, i) => { x.parentElement.className = i < at ? 'ok' : i === at ? 'now' : ''; });
+      says.forEach((el, i) => { el.textContent = steps[at][i]; });
+    };
+    trail.hidden = false;
+    buttons.forEach(b => b.addEventListener('click', () => show(b)));
+    show(buttons[0]);
+  }
+
+  /* Weekly report: three sample weeks. The first one is in the page itself. */
+  const weeks = $('#weeks');
+  if (weeks) {
+    const head = $('#sheet-head'), body = $('#sheet-body'), first = [...body.childNodes];
+    const el = (tag, text) => { const x = document.createElement(tag); x.textContent = text; return x; };
+    const part = (title, rows) => {
+      const ul = document.createElement('ul');
+      rows.forEach(([name, text]) => { const li = document.createElement('li'); li.append(el('b', name), el('span', text)); ul.append(li); });
+      return [el('h4', title), ul];
+    };
+    const all = [
+      ['ok', 'Everything that broke is fixed.', '2 problems seen, 2 fixed. 3 changes made with KubeLumen, 1 went wrong. 1 serious security risk.', first],
+      ['ok', 'No serious problem was seen.', '0 problems seen, 0 fixed. 2 changes made with KubeLumen, none went wrong.', [
+        ...part('What changed', [['web: from 3 to 4 copies', '29 Dec, 10:20, by budi. Worked.'], ['orders: restarted', '31 Dec, 08:45, by maya. Worked.']]),
+        ...part('What this report knows', [['production', 'KubeLumen and the monitoring in the cluster watched the whole time.']])]],
+      ['warn', 'Nobody watched your clusters in this time.', '0 problems seen, 0 fixed. No change was made with KubeLumen.', part('What this report knows', [['production', 'Nobody watched this cluster in this time.']])]
+    ];
+    const buttons = $$('button', weeks);
+    weeks.hidden = false;
+    buttons.forEach(b => b.addEventListener('click', () => {
+      const [tone, title, text, nodes] = all[b.dataset.week];
+      press(buttons, b);
+      head.className = tone; head.replaceChildren(el('b', title), el('p', text)); body.replaceChildren(...nodes);
+    }));
+  }
+
   /* The story: one step at a time, with buttons or the arrow keys */
   const story = $('#story');
   if (story) {

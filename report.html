@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<title>Weekly report: what broke, what was fixed</title>
+<meta name="description" content="One page for all your clusters: what broke, what was fixed, what changed and what is still a risk.">
+<meta property="og:title" content="Weekly report: what broke, what was fixed">
+<meta property="og:description" content="One page for all your clusters: what broke, what was fixed, what changed and what is still a risk.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kubelumen.andrekurnia.com/report.html">
+<meta property="og:image" content="https://kubelumen.andrekurnia.com/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kubelumen.andrekurnia.com/report.html">
+<meta name="theme-color" content="#0b1731">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/site.css?v=5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="10 3 100 114"><path fill-rule="evenodd" d="M12.5 29.67 57.5 3.67a5 5 0 0 1 5 0l45 26a5 5 0 0 1 2.5 4.33v52a5 5 0 0 1-2.5 4.33l-45 26a5 5 0 0 1-5 0l-45-26A5 5 0 0 1 10 86V34a5 5 0 0 1 2.5-4.33ZM88.9 36.9l-32 13.7a1.5 1.5 0 0 0-.9 1.4v16a1.5 1.5 0 0 0 .9 1.4l32 13.7a1.5 1.5 0 0 0 2.1-1.4V38.3a1.5 1.5 0 0 0-2.1-1.4ZM50 60a13 13 0 1 1-26 0 13 13 0 0 1 26 0Z"/></symbol><symbol id="hex" viewBox="-2 -2 40 45"><path d="M18 0 36 10.4v20.8L18 41.6 0 31.2V10.4Z"/></symbol></svg>
+
+<header class="head"><div class="in">
+  <a class="logo" href="index.html" aria-label="KubeLumen home"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="features.html" aria-current="true">Features</a><a href="story.html">Story</a><a href="index.html#tour">Tour</a><a href="index.html#cloud">CCE and ACK</a><a href="security.html">Security</a>
+    <a data-repo hidden>GitHub</a>
+    <a class="btn main" href="download.html">Get the beta</a>
+  </nav>
+</div></header>
+
+<nav class="hop" aria-label="Features"><div class="in"><a href="beacon.html">Beacon</a><a href="dawn.html">Dawn</a><a href="vigil.html">Vigil</a><a href="spectrum.html">Spectrum</a><a href="changes.html">Changes</a><a href="report.html" aria-current="page">Weekly report</a><a href="move.html">Ready to move?</a></div></nav>
+<main id="main">
+<section class="dark page"><div class="in top">
+  <h1>One page your manager can read</h1>
+  <p class="lead">The weekly report says what broke, what was fixed, what changed and what is still a risk, for all your clusters. <span class="beta">In development</span></p>
+</div></section>
+<section class="dark band flush"><div class="in">
+  <div class="top"><h2>How did the week go?</h2><p class="lead">Choose a week and read the report. The last part matters most: it says how much the report really knows.</p></div>
+  <div class="steps" id="weeks" role="group" aria-label="Sample weeks" hidden>
+    <button type="button" data-week="0" aria-pressed="true">A bad release</button>
+    <button type="button" data-week="1" aria-pressed="false">A quiet week</button>
+    <button type="button" data-week="2" aria-pressed="false">Nobody looked</button>
+  </div>
+  <div class="sheet" id="sheet">
+    <h3>Weekly report</h3>
+    <p class="when">25 December 2026 to 1 January 2027, production</p>
+    <div role="status" id="sheet-head" class="ok"><b>Everything that broke is fixed.</b><p>2 problems seen, 2 fixed. 3 changes made with KubeLumen, 1 went wrong. 1 serious security risk.</p></div>
+    <div id="sheet-body">
+      <h4>Broke and was fixed</h4>
+      <ul><li><b>payment cannot load its image</b><span>production, shop. 29 Dec, 09:12, about 18 minutes.</span></li><li><b>api stops and starts again and again</b><span>production, shop. 30 Dec, 14:03, about 42 minutes.</span></li></ul>
+      <h4>What changed</h4>
+      <ul><li><b>payment: version 1.8 to 1.9</b> <em>went wrong</em><span>29 Dec, 09:10, by maya. Worse: a new copy does not start.</span></li><li><b>payment: back to version 1.8</b><span>29 Dec, 09:28, by maya. Fixed.</span></li><li><b>api: more memory</b><span>30 Dec, 14:41, by budi. Fixed.</span></li></ul>
+      <h4>Still a risk</h4>
+      <ul><li><b>Full access to the node: 1 place</b><span>Someone who breaks into this container can take over the whole node and everything that runs on it.</span></li></ul>
+      <h4>What this report knows</h4>
+      <ul><li><b>production</b><span>KubeLumen and the monitoring in the cluster watched 151 of 168 hours. Problems outside these hours are not in this report.</span></li></ul>
+    </div>
+  </div>
+  <p class="small gap">Sample data. The headlines and the last part use the sentences of the real app.</p>
+</div></section>
+<section class="band lit"><div class="in chaps">
+  <article class="chap"><div><h2>Where the facts come from</h2><p>You write nothing by hand. KubeLumen collects the facts, and each one has a clear source.</p></div>
+    <dl class="pair"><div><dt>Problems while KubeLumen is open</dt><dd>It looks at your connected clusters every ten minutes and remembers the serious problems.</dd></div><div><dt>Problems while it is closed</dt><dd>They come from the optional monitoring in the cluster. Without it, these hours count as not watched.</dd></div><div><dt>Changes and new versions</dt><dd>Changes you made with KubeLumen, with their result. New versions of apps are listed too, whoever deployed them.</dd></div><div><dt>Risks</dt><dd>The serious findings of Vigil, counted by place.</dd></div></dl></article>
+  <article class="chap"><div><h2>Send it your way</h2><p>Choose the last 7 or 30 days. Save the report as a page that opens in any browser, print it, or copy it as text into a chat.</p><p>The saved page loads nothing from the internet.</p></div>
+    <figure class="note"><b>Many apps, one line</b><span>payment cannot load its image. 11 more apps had the same problem.</span><ul><li>7 days</li><li>30 days</li></ul><figcaption>Apps that broke together become one line, so the report stays short. Sample data.</figcaption></figure></article>
+</div></section>
+<section class="band dark"><div class="in">
+  <h2>What the report does not do</h2>
+  <div class="rows night">
+    <div><h3>Call a silent week a good week</h3><p>If nobody watched a cluster, the report says so. A problem that came and went in those hours is not in it.</p></div>
+    <div><h3>List every change</h3><p>It shows changes made with your KubeLumen. Of changes made with other tools, it knows only the newest version of each app.</p></div>
+    <div><h3>Hide names</h3><p>It holds the names of clusters, apps and people. Read it before you send it outside your team.</p></div>
+  </div>
+  <p class="small gap">Tested on two small local clusters. Not tried on live CCE or ACK clusters yet.</p>
+</div></section>
+<section class="onward"><div class="band-in"><a href="move.html"><span><small>Next: Ready to move?</small><b>Plan a move</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></section>
+</main>
+
+<footer class="foot"><div class="in">
+  <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
+  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="report.html">Weekly report</a><br><a href="move.html">Ready to move?</a></div>
+  <div><b>Product</b><a href="features.html">All features</a><br><a href="story.html">Story</a><br><a href="index.html#lumi">Lumi</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
+  <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
+  <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
+</div></footer>
+<script src="config.js"></script><script src="js/site.js?v=2"></script><script src="js/features.js?v=2"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0b1731">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +32,7 @@
   </nav>
 </div></header>
 
-<nav class="hop" aria-label="Features"><div class="in"><a href="beacon.html">Beacon</a><a href="dawn.html">Dawn</a><a href="vigil.html">Vigil</a><a href="spectrum.html" aria-current="page">Spectrum</a><a href="changes.html">Changes</a><a href="move.html">Ready to move?</a></div></nav>
+<nav class="hop" aria-label="Features"><div class="in"><a href="beacon.html">Beacon</a><a href="dawn.html">Dawn</a><a href="vigil.html">Vigil</a><a href="spectrum.html" aria-current="page">Spectrum</a><a href="changes.html">Changes</a><a href="report.html">Weekly report</a><a href="move.html">Ready to move?</a></div></nav>
 <main id="main">
 <section class="dark page"><div class="in top">
   <h1>See what talks to what</h1>
@@ -42,7 +42,7 @@
   <div class="shot"><img src="assets/img/map-large.png?v=2" width="1904" height="1041" alt="Live Map showing 50 healthy workloads of one namespace as cards."></div>
 </div></section>
 <section class="band lit"><div class="in chaps">
-  <article class="chap"><div><h2>Two kinds of lines</h2><p>The map never mixes up what should happen and what does happen.</p></div>
+  <article class="chap"><div><h2>Two kinds of lines</h2><p>The map never mixes up what should happen and what does happen.</p><p>With several clusters, the line between two of them turns yellow or red and says how many calls fail.</p></div>
     <dl class="pair"><div><dt>Expected</dt><dd>Your settings say that these two apps are connected. This needs nothing extra in the cluster.</dd></div><div><dt>Observed</dt><dd>Real traffic was measured, with its delay and an estimate of what the data costs. This needs the monitoring tools and an optional agent.</dd></div></dl></article>
   <article class="chap" id="timeline"><div><h2>What happened at 02:14?</h2><p>It works again now, but you still need the reason. Click a moment to see the changes, events, logs and numbers around it.</p><p>Each entry says how sure the link is. KubeLumen does not guess the cause.</p></div>
     <div class="shot moment"><h3>api, around 02:14</h3><table>
@@ -56,6 +56,8 @@
       </tbody></table><p>An illustration with sample data, not a screenshot.</p></div></article>
   <article class="chap" id="affect"><div><h2>Who will this affect?</h2><p>Before you restart or stop an app, the preview lists the apps that call it. With measured traffic you also see how often.</p><p>If nothing was measured, it says Not known. It never says nobody.</p></div>
     <figure class="note"><b>Restart orders?</b><span>web calls it 400 times a minute. Observed in the last hour.</span><ul><li>web</li></ul><figcaption>An example with sample numbers.</figcaption></figure></article>
+  <article class="chap" id="alerts"><div><h2>A message while you sleep</h2><p>A small part in your cluster watches when KubeLumen is closed. It writes when an app is down, keeps restarting or cannot load its image, when an update does not finish, when a node is down, and when a disk is almost full.</p><p>You get one more message when it is solved. During planned work, mute a problem for up to seven days and say why.</p></div>
+    <figure class="note"><b>payment has no working copy.</b><span>Sent after two minutes. Many problems in one place come as one message.</span><ul><li>Telegram</li><li>Slack</li><li>Microsoft Teams</li><li>Email</li><li>Web address</li></ul><figcaption>An example of a message and the places it can go to, not a screenshot.</figcaption></figure></article>
   <article class="chap" id="setup"><div><h2>Monitoring in one step</h2><p><span class="beta">Beta</span></p><p>Install nine parts together, with Prometheus, Loki, Tempo and Grafana among them. Choose a size and keep the data for 1 to 30 days.</p><p>Remove them just as easily.</p></div>
     <div class="shot"><img loading="lazy" src="assets/img/melt.png?v=2" width="1372" height="724" alt="Setup page in Spectrum with nine monitoring parts, all marked Ready."></div></article>
 </div></section>
@@ -65,19 +67,20 @@
     <div><h3>Look back before it was installed</h3><p>History starts when the monitoring tools start.</p></div>
     <div><h3>Replace company-wide monitoring</h3><p>It runs one copy of each part and keeps data for 30 days at most.</p></div>
     <div><h3>Measure traffic everywhere</h3><p>The agent needs Linux nodes with 64-bit Intel or AMD processors. It runs with strong rights, so it is off until you choose it.</p></div>
+    <div><h3>Warn you when everything stops</h3><p>If the whole cluster or its internet connection is down, it cannot send a message. Watch important systems from outside too.</p></div>
   </div>
-  <p class="small gap">Tested on small local clusters. Not tried on live CCE or ACK clusters yet.</p>
+  <p class="small gap">Tested on small local clusters. Not tried on live CCE or ACK clusters yet. Alert messages were tested with stand-in servers, not with the real chat and mail services.</p>
 </div></section>
 <section class="onward"><div class="band-in"><a href="changes.html"><span><small>Next: Changes</small><b>Preview, approve, prove</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></section>
 </main>
 
 <footer class="foot"><div class="in">
   <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
-  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="move.html">Ready to move?</a></div>
+  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="report.html">Weekly report</a><br><a href="move.html">Ready to move?</a></div>
   <div><b>Product</b><a href="features.html">All features</a><br><a href="story.html">Story</a><br><a href="index.html#lumi">Lumi</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
   <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
   <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
 </div></footer>
-<script src="config.js"></script><script src="js/site.js?v=2"></script><script src="js/features.js?v=1"></script>
+<script src="config.js"></script><script src="js/site.js?v=2"></script><script src="js/features.js?v=2"></script>
 </body>
 </html>

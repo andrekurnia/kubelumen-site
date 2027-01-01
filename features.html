@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0b1731">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +53,8 @@
       <li data-for="dev ops"><h3><a href="beacon.html#logs">What did the app say before it stopped?</a></h3><p>Logs of the previous run, or of many pods together.</p><span></span></li>
       <li data-for="dev ops"><h3><a href="spectrum.html#timeline">What happened at 02:14?</a></h3><p>Changes, events, logs and numbers on one timeline.</p><span class="beta">In development</span></li>
       <li data-for="ops lead"><h3><a href="beacon.html#alerts">Who tells me when something breaks?</a></h3><p>A message on your computer, grouped so it stays quiet.</p><span class="beta">In development</span></li>
-      <li data-for="dev ops"><h3><a href="index.html#lumi">Can someone explain this to me?</a></h3><p>Lumi, the AI assistant, uses your own key and only reads.</p><span class="beta">Beta</span></li>
+      <li data-for="ops lead"><h3><a href="spectrum.html#alerts">And when my computer is off?</a></h3><p>Your cluster sends a message to your chat or mail.</p><span class="beta">In development</span></li>
+  <li data-for="dev ops"><h3><a href="index.html#lumi">Can someone explain this to me?</a></h3><p>Lumi, the AI assistant, uses your own key and only reads.</p><span class="beta">Beta</span></li>
     </ul></section>
     <section><h2>You ship a change</h2><ul>
       <li data-for="dev lead"><h3><a href="dawn.html#live">Is my change live yet?</a></h3><p>Follow it from the proposal to the running app.</p><span class="beta">In development</span></li>
@@ -69,12 +70,15 @@
       <li data-for="sec dev"><h3><a href="vigil.html#scans">What did our scanners find?</a></h3><p>Results of other tools in the same list, with their age.</p><span class="beta">In development</span></li>
       <li data-for="sec ops lead"><h3><a href="changes.html#ask">Who has to approve this?</a></h3><p>Prepare a change and ask someone who has the right.</p><span class="beta">In development</span></li>
       <li data-for="sec lead"><h3><a href="changes.html#proof">Who changed what, and when?</a></h3><p>A record of changes, and one readable page for each.</p><span class="beta">In development</span></li>
+  <li data-for="lead ops"><h3><a href="report.html">How did the week go?</a></h3><p>What broke, what was fixed and what is still a risk.</p><span class="beta">In development</span></li>
     </ul></section>
     <section><h2>You plan ahead</h2><ul>
       <li data-for="ops sec dev"><h3><a href="spectrum.html">What talks to what?</a></h3><p>A live map of your apps, in one cluster or several.</p><span class="beta">In development</span></li>
       <li data-for="lead ops"><h3>What does each team cost?</h3><p>Meter estimates it per namespace, from prices you set.</p><span></span></li>
       <li data-for="lead dev ops"><h3><a href="move.html">Which old apps can move?</a></h3><p>Container, serverless, or better left where it is.</p><span class="beta">In development</span></li>
-      <li data-for="lead dev"><h3>How does a new colleague start?</h3><p>The Guide has 31 ideas, 37 status labels and 31 tasks.</p><span></span></li>
+  <li data-for="dev ops"><h3><a href="move.html#plan">How do I move an app safely?</a></h3><p>Six steps, each with a check and a way back.</p><span class="beta">In development</span></li>
+  <li data-for="ops dev"><h3><a href="download.html#check">Does KubeLumen work on my cluster?</a></h3><p>One button tries every feature and tells you.</p><span class="beta">In development</span></li>
+      <li data-for="lead dev"><h3>How does a new colleague start?</h3><p>The Guide has 31 ideas, 37 status labels and 34 tasks.</p><span></span></li>
     </ul></section>
   </div>
 </div></section>
@@ -86,11 +90,11 @@
 
 <footer class="foot"><div class="in">
   <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
-  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="move.html">Ready to move?</a></div>
+  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="report.html">Weekly report</a><br><a href="move.html">Ready to move?</a></div>
   <div><b>Product</b><a href="features.html">All features</a><br><a href="story.html">Story</a><br><a href="index.html#lumi">Lumi</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
   <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
   <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
 </div></footer>
-<script src="config.js"></script><script src="js/site.js?v=2"></script><script src="js/features.js?v=1"></script>
+<script src="config.js"></script><script src="js/site.js?v=2"></script><script src="js/features.js?v=2"></script>
 </body>
 </html>

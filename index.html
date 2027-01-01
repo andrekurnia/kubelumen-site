@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -97,7 +97,7 @@
     <li><button type="button" aria-expanded="false">Is it set up safely? <span class="beta">In development</span></button><div class="body"><p>Vigil checks 16 settings, explains each risk in plain words and says how to fix it. Results of your other scanners join the same list.</p><p class="go"><a href="vigil.html">More about Vigil</a></p><div class="shot"><img loading="lazy" src="assets/img/vigil.png?v=1" width="1000" height="748" alt="Vigil with five serious problems in an unsafe sample app."></div></div></li>
     <li><button type="button" aria-expanded="false">What talks to what? <span class="beta">In development</span></button><div class="body"><p>The Live Map in Spectrum shows how your apps connect, in one cluster or several. The timeline shows what happened at one moment.</p><p class="go"><a href="spectrum.html">More about Spectrum</a></p><div class="shot"><img loading="lazy" src="assets/img/map-large.png?v=2" width="1904" height="1041" alt="Live Map showing 50 healthy workloads of one namespace as cards."></div></div></li>
     <li><button type="button" aria-expanded="false">Who approved this? <span class="beta">In development</span></button><div class="body"><p>See what a change or a delete will do. Ask for approval if you may not make it, and save one readable page as proof.</p><p class="go"><a href="changes.html">More about safe changes</a></p><div class="shot"><img loading="lazy" src="assets/img/delete.png?v=1" width="950" height="445" alt="Delete preview: 25 other objects disappear and the data in one volume is lost for good."></div></div></li>
-    <li><button type="button" aria-expanded="false">Which app can move? <span class="beta">In development</span></button><div class="body"><p>KubeLumen reads how an app is set up and says what fits: a container, serverless, or staying where it is.</p><p class="go"><a href="move.html">More about Ready to move?</a></p><div class="shot"><img loading="lazy" src="assets/img/move.png?v=1" width="957" height="644" alt="Six sample apps with the advice for each one."></div></div></li>
+    <li><button type="button" aria-expanded="false">Which app can move? <span class="beta">In development</span></button><div class="body"><p>KubeLumen reads how an app is set up and says what fits: a container, serverless, or staying where it is. A move plan then leads you there, with a way back at each step.</p><p class="go"><a href="move.html">More about Ready to move?</a></p><div class="shot"><img loading="lazy" src="assets/img/move.png?v=1" width="957" height="644" alt="Six sample apps with the advice for each one."></div></div></li>
     <li><button type="button" aria-expanded="false">Can someone explain this? <span class="beta">Beta</span></button><div class="body"><p>Lumi, the AI assistant, uses your own key or a model on your own computer. You see the exact data before it is sent. Lumi can only read.</p><p class="go"><a href="#lumi">Meet Lumi</a></p><div class="shot"><img loading="lazy" src="assets/img/assistant.png?v=2" width="992" height="605" alt="Sample assistant answer with a health summary, observations and three suggested next steps."></div></div></li>
   </ol>
   <p class="btns gap"><a class="btn main" href="features.html">See every feature</a><a class="btn line" href="story.html">Read the story</a></p>
@@ -105,7 +105,11 @@
     <div><h3>Everyday tools</h3><p>Terminal, files, port forwarding, YAML editing and a command palette on Ctrl K.</p></div>
     <div><h3>Helm charts</h3><p>Install, upgrade and roll back, with a preview first.</p></div>
     <div><h3>Cost estimate</h3><p>Monthly cost per namespace in US dollars or rupiah, from prices you set.</p></div>
-    <div><h3>Big clusters</h3><p>Tables built for more than 5,000 pods, with live updates and custom resources.</p></div>
+    <div><h3>Big clusters</h3><p>Built for more than 5,000 pods. In our test with 5,000 simulated pods, the first picture came after about one second.</p></div>
+    <div><h3><a href="report.html">Weekly report</a></h3><p>What broke, what was fixed and what is still a risk, on one page for your manager.</p><span class="beta">In development</span></div>
+    <div><h3><a href="spectrum.html#alerts">Alerts while it is closed</a></h3><p>A message to Telegram, Slack, Teams or email, sent from your cluster.</p><span class="beta">In development</span></div>
+    <div><h3><a href="move.html#plan">Move plan</a></h3><p>Lead one app from Docker into the cluster in six steps, and back if needed.</p><span class="beta">In development</span></div>
+    <div><h3><a href="download.html#check">Cluster check</a></h3><p>One button shows which features work on your cluster.</p><span class="beta">In development</span></div>
   </div>
   <div class="names">
     <h3>The names you will see in the app</h3>
@@ -151,7 +155,7 @@
       <tr><th scope="row">Pods can’t get an IP</th><td data-l="CCE">Check free addresses in the subnet and the network interface quota of the server type.</td><td data-l="ACK">Check free addresses in the vSwitch and the Terway pod limit.</td></tr>
     </tbody>
   </table>
-  <p class="small">Cloud support is in beta. It follows each provider’s documentation and has passed simulated tests, but it has not been proven on live CCE or ACK accounts yet.</p>
+  <p class="small">Cloud support is in beta. It follows each provider’s documentation and has passed simulated tests, but it has not been proven on live CCE or ACK accounts yet. The <a href="download.html#check">cluster check</a> shows what works on yours.</p>
 </div></section>
 
 <section class="band lit" id="status"><div class="in">
@@ -159,7 +163,7 @@
   <div class="state">
     <div><h3>Tested on a real test cluster</h3><ul><li>Connecting in read-only mode</li><li>Applying YAML and editing network policies</li><li>Blue-green update with automatic rollback</li><li>Installing and removing monitoring</li></ul></div>
     <div class="mid"><h3>Beta, use with care</h3><ul><li>AI assistant with real providers</li><li>CCE and ACK sign-in and error hints</li><li>Terminal, port forwarding, scaling, restarts and Helm changes</li><li>The Mac and Linux apps</li></ul></div>
-    <div class="mid"><h3>In development</h3><ul><li>Dawn: releases, going back, GitHub and GitLab</li><li>Vigil: security checks and scan results</li><li>Spectrum: Live Map, health, timeline, logs and traces</li><li>Alerts, approvals, proof pages and the problem list for all clusters</li><li>Ready to move?</li><li>All of these ran on small local clusters only</li></ul></div>
+    <div class="mid"><h3>In development</h3><ul><li>Dawn: releases, going back, GitHub and GitLab</li><li>Vigil: security checks and scan results</li><li>Spectrum: Live Map, health, timeline, logs and traces</li><li>Alerts, approvals, proof pages and the problem list for all clusters</li><li>Ready to move?, move plans, the weekly report and the cluster check</li><li>All of these ran on small local clusters only</li></ul></div>
     <div class="no"><h3>Not there yet</h3><ul><li>A public download</li><li>Signed installers, so your system will warn you</li><li>Automatic updates</li><li>Plugins</li></ul></div>
   </div>
 </div></section>
@@ -184,7 +188,7 @@
 
 <footer class="foot"><div class="in">
   <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
-  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="move.html">Ready to move?</a></div>
+  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="report.html">Weekly report</a><br><a href="move.html">Ready to move?</a></div>
   <div><b>Product</b><a href="features.html">All features</a><br><a href="story.html">Story</a><br><a href="#lumi">Lumi</a><br><a href="#status">Beta status</a><br><a href="download.html">Download</a></div>
   <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
   <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>

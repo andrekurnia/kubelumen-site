@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b1731">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,11 +41,15 @@
       <li><b>Secret values</b>Masked until you reveal them, and never written to logs.</li>
       <li><b>Keys for GitHub or GitLab</b>Encrypted by your operating system and tied to one server. Without encryption, the key is forgotten when you close the app.</li>
       <li><b>The record of your changes</b>Saved in private files on your computer. Values of Secrets are never in it.</li>
+      <li><b>The history for the weekly report</b>Names and times of serious problems, kept for 35 days. No log lines and no values.</li>
+      <li><b>Move plans</b>Saved without passwords. A password you type goes into a Secret of your cluster.</li>
       <li><b>Your settings and prices</b>Saved in a local file with no passwords in it.</li></ul></div>
     <div class="away"><h3>Leaves only when you use it</h3><ul>
       <li><b>To your clusters</b>Normal Kubernetes requests, using your own account.</li>
       <li><b>To your AI provider</b>The data you previewed, after you press Send. Off until you set it up.</li>
       <li><b>To GitHub or GitLab</b>Only to servers you connect. The app reads, and writes only a change that you proposed and confirmed.</li>
+      <li><b>To your chat or mail</b>Only if you set up alerts from your cluster. The message holds names of clusters, apps and nodes, but no log lines. Its key stays in a Secret of the cluster.</li>
+      <li><b>To an old app you are moving</b>Only to the address you type, when you press Compare.</li>
       <li><b>To Huawei Cloud or Alibaba Cloud</b>Only through the cloud tool you already installed and signed in to.</li>
       <li><b>To us</b>Nothing. The app has no usage tracking, analytics or crash reports.</li></ul></div>
   </div>
@@ -56,7 +60,8 @@
   <div class="rows">
     <div><h3>Read-only means read-only</h3><p>The core of the app blocks changes, terminals and port forwarding. Hiding a button is never the only protection.</p></div>
     <div><h3>No change without a preview</h3><p>Each change is checked against your permissions, tested by the cluster and shown to you line by line. The preview expires, works once, and is dropped if the resource changes in the meantime.</p></div>
-    <div><h3>No hidden programs</h3><p>Some kubeconfig files start another program to sign in. KubeLumen shows that program and waits for your approval. If its settings change, it asks again.</p></div>
+    <div><h3>No hidden programs</h3><p>Some kubeconfig files start another program to sign in. KubeLumen shows that program and waits for your approval. If its settings change, it asks again. A file that hides part of that program is refused.</p></div>
+    <div><h3>Pasted text can’t read your files</h3><p>A kubeconfig that someone sends you could name a token file on your computer. KubeLumen refuses that in pasted text. In a file you choose, it shows you the name first.</p></div>
     <div><h3>Screens can’t reach your keys</h3><p>The part that draws the app runs in a sandbox. It has no direct network access and talks to the core through a short list of checked messages.</p></div>
     <div><h3>AI can only read</h3><p>The assistant summarises and suggests. It cannot change a cluster. If you save your AI key, your operating system’s key store encrypts it.</p></div>
   </div>
@@ -66,7 +71,7 @@
   <div class="rows">
     <div><h3>Installers are not signed</h3><p>Your system cannot confirm who made the file. Signing is planned.</p></div>
     <div><h3>Secret hiding is not perfect</h3><p>The assistant removes values that look like passwords or keys, but unusual formats can pass. Read the preview before you send it.</p></div>
-    <div><h3>The newest features are the least tested</h3><p>Dawn, Vigil, Spectrum, alerts, approvals and the Git connection are still in development. They ran on small local clusters only, and no outside expert has reviewed their security yet. Try them on a test cluster.</p></div>
+    <div><h3>The newest features are the least tested</h3><p>Dawn, Vigil, Spectrum, alerts, approvals, move plans, the weekly report and the Git connection are still in development. They ran on small local clusters only, and no outside expert has reviewed their security yet. Try them on a test cluster.</p></div>
     <div><h3>Monitoring data needs care</h3><p>The optional monitoring tools keep logs and numbers from every namespace in one place. KubeLumen checks what you may read before it shows anything. A person who can reach those tools directly can read all of it.</p></div>
     <div><h3>The map agent needs strong rights</h3><p>To measure real traffic, an optional agent runs as root on your nodes with extra Linux permissions. It is off by default, and you see every permission before you install it.</p></div>
     <div><h3>Hidden passwords can be missed in the change record</h3><p>Values that look like passwords are hidden, but an unusual password in an unusual place can stay visible. Read a proof page before you share it.</p></div>
@@ -82,7 +87,7 @@
 
 <footer class="foot"><div class="in">
   <div><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>KubeLumen</a><p>See what’s wrong. Fix it faster.</p></div>
-  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="move.html">Ready to move?</a></div>
+  <div><b>Features</b><a href="beacon.html">Beacon</a><br><a href="dawn.html">Dawn</a><br><a href="vigil.html">Vigil</a><br><a href="spectrum.html">Spectrum</a><br><a href="changes.html">Changes</a><br><a href="report.html">Weekly report</a><br><a href="move.html">Ready to move?</a></div>
   <div><b>Product</b><a href="features.html">All features</a><br><a href="story.html">Story</a><br><a href="index.html#lumi">Lumi</a><br><a href="index.html#status">Beta status</a><br><a href="download.html">Download</a></div>
   <div><b>Project</b><a href="security.html">Security</a><br><a data-repo hidden>GitHub</a></div>
   <p class="legal">© 2026 KubeLumen contributors. Apache 2.0 licence. Kubernetes is a registered trademark of The Linux Foundation. KubeLumen is an independent project and is not affiliated with The Linux Foundation, Huawei Cloud or Alibaba Cloud.</p>
