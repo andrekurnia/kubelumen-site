@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0b1731">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
 <main id="main">
 <section class="dark page"><div class="in top">
   <h1>Is this set up safely?</h1>
-  <p class="lead">Vigil runs 16 checks on the settings in your cluster. It says what could happen, how to fix it and where to start. <span class="beta">In development</span></p>
+  <p class="lead">Vigil runs 16 checks on the settings in your cluster. It says what could happen, how to fix it and where to start.</p>
 </div></section>
 <section class="dark band flush"><div class="in">
   <div class="top"><h2>Make this app unsafe</h2><p class="lead">Turn the settings on and off, and watch what Vigil would say about them.</p></div>
@@ -55,7 +55,7 @@
 <section class="band lit"><div class="in chaps">
   <article class="chap"><div><h2>The serious ones first</h2><p>The list starts with full access to the node, databases that can be reached from outside, apps with admin rights and access without signing in.</p><p>Each finding opens the place where you can fix it, with the normal preview.</p></div>
     <div class="shot"><img loading="lazy" src="assets/img/vigil.png?v=1" width="1000" height="748" alt="Vigil with five serious problems in an unsafe sample app. The first one explains full access to the node and how to fix it."></div></article>
-  <article class="chap" id="scans"><div><h2>All your scanners in one list</h2><p>Vigil also shows what other tools found, and how old each result is.</p><ul class="pts"><li>Known weaknesses in images, from Trivy Operator</li><li>Files from tools such as Semgrep, CodeQL and ZAP</li><li>GitHub code scanning</li><li>GitLab security jobs</li></ul><p>A repository without a scan never looks like one without risks.</p></div>
+  <article class="chap" id="scans"><div><h2>All your scanners in one list</h2><p><span class="beta">Beta</span></p><p>Vigil also shows what other tools found, and how old each result is.</p><ul class="pts"><li>Known weaknesses in images, from Trivy Operator</li><li>Files from tools such as Semgrep, CodeQL and ZAP</li><li>GitHub code scanning</li><li>GitLab security jobs</li></ul><p>A repository without a scan never looks like one without risks.</p></div>
     <div class="shot"><img loading="lazy" src="assets/img/scans.png?v=1" width="992" height="690" alt="Vigil with a serious problem found by CodeQL and a warning that another result is 40 days old."></div></article>
   <article class="chap"><div><h2>Stop a risk before it starts</h2><p>The same checks run when you edit or apply YAML. The preview names each risk that your change would add.</p><p>It informs you and never blocks you.</p></div>
     <figure class="note"><b>This change adds a risk</b><span>Runs as root. If someone breaks out of the container, they are root on the node too.</span><ul><li>Medium</li></ul><figcaption>An example of the warning, not a screenshot.</figcaption></figure></article>

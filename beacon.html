@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0b1731">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,17 +52,17 @@
   <p class="wide">Beacon knows the common failures: images that won’t download, apps that keep crashing, too little memory, pods with no room to run, failing health checks, services without a working copy, storage that won’t attach, missing load balancers and networks that run out of addresses.</p>
 </div></section>
 <section class="band lit flush"><div class="in chaps">
-  <article class="chap" id="all"><div><h2>One list for all clusters</h2><p><span class="beta">In development</span></p><p>The same problem of the same app is one line, even when it happens in several clusters. Production comes first.</p><p>A cluster that could not be checked is named. It never looks healthy by mistake.</p></div>
+  <article class="chap" id="all"><div><h2>One list for all clusters</h2><p>The same problem of the same app is one line, even when it happens in several clusters. Production comes first.</p><p>A cluster that could not be checked is named. It never looks healthy by mistake.</p></div>
     <figure class="note"><b>Image pull failing for Pod payment</b><span>shop/payment, 4 times</span><ul><li>production</li><li>test</li></ul><figcaption>One line instead of four. Sample data.</figcaption></figure></article>
-  <article class="chap" id="logs"><div><h2>Read its last words</h2><p>A crashed app often said why. Tick Previous to read the run before the crash.</p><p>You can also read up to 12 pods of one app together, search, and save the lines to a file.</p><p><span class="beta">In development</span></p><p>Choose a time, such as the last hour or between 02:10 and 02:20.</p></div>
+  <article class="chap" id="logs"><div><h2>Read its last words</h2><p>A crashed app often said why. Tick Previous to read the run before the crash.</p><p>You can also read up to 12 pods of one app together, search, and save the lines to a file.</p><p>Choose a time, such as the last hour or between 02:10 and 02:20.</p></div>
     <div class="shot"><img loading="lazy" src="assets/img/logs.png?v=2" width="1136" height="787" alt="Logs from three pods of the web app in one panel, with search, Previous and Download."></div></article>
-  <article class="chap" id="alerts"><div><h2>A message, not an alarm storm</h2><p><span class="beta">In development</span></p><p>Turn on alerts for the clusters you care about. KubeLumen checks every two minutes and tells you only about new, serious problems. Many at once become one message.</p><p>Set quiet hours, or hide names while you share your screen.</p></div>
+  <article class="chap" id="alerts"><div><h2>A message, not an alarm storm</h2><p>Turn on alerts for the clusters you care about. KubeLumen checks every 30 seconds and tells you only about new, serious problems. Many at once become one message.</p><p>Set quiet hours, or hide names while you share your screen.</p></div>
     <div class="shot"><img loading="lazy" src="assets/img/alerts.png?v=1" width="738" height="440" alt="Alert settings with a switch for each cluster, quiet hours, hidden names and a test message."></div></article>
 </div></section>
 <section class="band dark"><div class="in">
   <h2>What Beacon does not do</h2>
   <div class="rows night">
-    <div><h3>Watch while the app is closed</h3><p>These alerts work only while KubeLumen is open and connected. <a href="spectrum.html#alerts">Alerts that also work while it is closed</a> belong to Spectrum. They are in development too.</p></div>
+    <div><h3>Watch while the app is closed</h3><p>These alerts work only while KubeLumen is open and connected. <a href="spectrum.html#alerts">Alerts that also work while it is closed</a> belong to Spectrum. They are still in beta.</p></div>
     <div><h3>Know every failure</h3><p>It recognises common problems. An empty list does not prove that everything is fine.</p></div>
     <div><h3>Fix things by itself</h3><p>It suggests. You decide, and every change still needs a preview and your confirmation.</p></div>
   </div>

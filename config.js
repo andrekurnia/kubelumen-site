@@ -1,20 +1,16 @@
 /*
-  The only file you need to edit when you publish.
-  Leave a value empty ('') and the site says "Not published yet" or hides the link.
+  Edit this file to change what the download page shows.
+
+  version  - the version shown on the download page, e.g. '0.8.0'.
+  repoUrl  - public GitHub address, for example 'https://github.com/your-name/KubeLumen'.
+             Leave it empty while the source is private; the GitHub links stay hidden.
+
+  The 0.8 installers are shared by invitation from a Google Drive folder, and the
+  "Get KubeLumen" button on download.html links straight to that folder. There are no
+  per-file download links to set here. To change the folder, edit the button in download.html.
 */
 window.KUBELUMEN = {
-  version: '0.2.0-beta.1',
-
-  // Public GitHub address, for example 'https://github.com/your-name/KubeLumen'
+  version: '0.8.0',
   repoUrl: '',
-
-  // Direct links to the installers
-  downloads: {
-    'win-x64': '',
-    'win-arm64': '',
-    'mac-arm64': '',
-    'mac-x64': '',
-    'linux-appimage': '',
-    'linux-deb': ''
-  }
+  downloads: {}
 };

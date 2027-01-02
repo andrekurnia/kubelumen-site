@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
   </div>
   <div class="demo" id="demo" role="group" aria-label="Interactive demo of KubeLumen"><img src="assets/img/overview.png?v=2" width="1440" height="818" alt="Daylight, the cluster overview, with nodes, CPU and memory, and pods by status."></div>
   <p class="tale" id="tale" role="status"></p>
-  <p class="small">This demo runs in your browser and connects to nothing. It is simpler than the real app. The Live Map is still in development.</p>
+  <p class="small">This demo runs in your browser and connects to nothing. It is simpler than the real app. The Live Map is still in beta.</p>
 </div></section>
 
 <section class="band lit cut" id="safety"><div class="in">
@@ -92,12 +92,12 @@
 <section class="band lit flush" id="features"><div class="in">
   <div class="top"><h2>One window for the whole job</h2><p class="lead">Find the problem, follow the release, check the risk and keep the proof, without changing tools.</p></div>
   <ol class="tour">
-    <li class="open"><button type="button" aria-expanded="true">What is broken?</button><div class="body"><p>Beacon lists the problems in your clusters, shows the proof and suggests a next step. One list for all clusters is in development.</p><p class="go"><a href="beacon.html">More about Beacon</a></p><div class="shot"><img loading="lazy" src="assets/img/problems.png?v=1" width="1186" height="552" alt="Beacon with a payment app whose image cannot be downloaded in two clusters."></div></div></li>
-    <li><button type="button" aria-expanded="false">Is my change live? <span class="beta">In development</span></button><div class="body"><p>Dawn shows the version of each app, where it came from and what changed. If a release makes things worse, go back to the earlier version.</p><p class="go"><a href="dawn.html">More about Dawn</a></p><div class="shot"><img loading="lazy" src="assets/img/live.png?v=1" width="1092" height="508" alt="An app in Dawn with three changes and the five stops of each."></div></div></li>
-    <li><button type="button" aria-expanded="false">Is it set up safely? <span class="beta">In development</span></button><div class="body"><p>Vigil checks 16 settings, explains each risk in plain words and says how to fix it. Results of your other scanners join the same list.</p><p class="go"><a href="vigil.html">More about Vigil</a></p><div class="shot"><img loading="lazy" src="assets/img/vigil.png?v=1" width="1000" height="748" alt="Vigil with five serious problems in an unsafe sample app."></div></div></li>
-    <li><button type="button" aria-expanded="false">What talks to what? <span class="beta">In development</span></button><div class="body"><p>The Live Map in Spectrum shows how your apps connect, in one cluster or several. The timeline shows what happened at one moment.</p><p class="go"><a href="spectrum.html">More about Spectrum</a></p><div class="shot"><img loading="lazy" src="assets/img/map-large.png?v=2" width="1904" height="1041" alt="Live Map showing 50 healthy workloads of one namespace as cards."></div></div></li>
-    <li><button type="button" aria-expanded="false">Who approved this? <span class="beta">In development</span></button><div class="body"><p>See what a change or a delete will do. Ask for approval if you may not make it, and save one readable page as proof.</p><p class="go"><a href="changes.html">More about safe changes</a></p><div class="shot"><img loading="lazy" src="assets/img/delete.png?v=1" width="950" height="445" alt="Delete preview: 25 other objects disappear and the data in one volume is lost for good."></div></div></li>
-    <li><button type="button" aria-expanded="false">Which app can move? <span class="beta">In development</span></button><div class="body"><p>KubeLumen reads how an app is set up and says what fits: a container, serverless, or staying where it is. A move plan then leads you there, with a way back at each step.</p><p class="go"><a href="move.html">More about Ready to move?</a></p><div class="shot"><img loading="lazy" src="assets/img/move.png?v=1" width="957" height="644" alt="Six sample apps with the advice for each one."></div></div></li>
+    <li class="open"><button type="button" aria-expanded="true">What is broken?</button><div class="body"><p>Beacon lists the problems in your clusters, shows the proof and suggests a next step. It can check all your clusters in one list.</p><p class="go"><a href="beacon.html">More about Beacon</a></p><div class="shot"><img loading="lazy" src="assets/img/problems.png?v=1" width="1186" height="552" alt="Beacon with a payment app whose image cannot be downloaded in two clusters."></div></div></li>
+    <li><button type="button" aria-expanded="false">Is my change live? <span class="beta">Beta</span></button><div class="body"><p>Dawn shows the version of each app, where it came from and what changed. If a release makes things worse, go back to the earlier version.</p><p class="go"><a href="dawn.html">More about Dawn</a></p><div class="shot"><img loading="lazy" src="assets/img/live.png?v=1" width="1092" height="508" alt="An app in Dawn with three changes and the five stops of each."></div></div></li>
+    <li><button type="button" aria-expanded="false">Is it set up safely?</button><div class="body"><p>Vigil checks 16 settings, explains each risk in plain words and says how to fix it. Results of your other scanners join the same list.</p><p class="go"><a href="vigil.html">More about Vigil</a></p><div class="shot"><img loading="lazy" src="assets/img/vigil.png?v=1" width="1000" height="748" alt="Vigil with five serious problems in an unsafe sample app."></div></div></li>
+    <li><button type="button" aria-expanded="false">What talks to what? <span class="beta">Beta</span></button><div class="body"><p>The Live Map in Spectrum shows how your apps connect, in one cluster or several. The timeline shows what happened at one moment.</p><p class="go"><a href="spectrum.html">More about Spectrum</a></p><div class="shot"><img loading="lazy" src="assets/img/map-large.png?v=2" width="1904" height="1041" alt="Live Map showing 50 healthy workloads of one namespace as cards."></div></div></li>
+    <li><button type="button" aria-expanded="false">Who approved this?</button><div class="body"><p>See what a change or a delete will do. Ask for approval if you may not make it, and save one readable page as proof.</p><p class="go"><a href="changes.html">More about safe changes</a></p><div class="shot"><img loading="lazy" src="assets/img/delete.png?v=1" width="950" height="445" alt="Delete preview: 25 other objects disappear and the data in one volume is lost for good."></div></div></li>
+    <li><button type="button" aria-expanded="false">Which app can move?</button><div class="body"><p>KubeLumen reads how an app is set up and says what fits: a container, serverless, or staying where it is. A move plan then leads you there, with a way back at each step.</p><p class="go"><a href="move.html">More about Ready to move?</a></p><div class="shot"><img loading="lazy" src="assets/img/move.png?v=1" width="957" height="644" alt="Six sample apps with the advice for each one."></div></div></li>
     <li><button type="button" aria-expanded="false">Can someone explain this? <span class="beta">Beta</span></button><div class="body"><p>Lumi, the AI assistant, uses your own key or a model on your own computer. You see the exact data before it is sent. Lumi can only read.</p><p class="go"><a href="#lumi">Meet Lumi</a></p><div class="shot"><img loading="lazy" src="assets/img/assistant.png?v=2" width="992" height="605" alt="Sample assistant answer with a health summary, observations and three suggested next steps."></div></div></li>
   </ol>
   <p class="btns gap"><a class="btn main" href="features.html">See every feature</a><a class="btn line" href="story.html">Read the story</a></p>
@@ -106,10 +106,10 @@
     <div><h3>Helm charts</h3><p>Install, upgrade and roll back, with a preview first.</p></div>
     <div><h3>Cost estimate</h3><p>Monthly cost per namespace in US dollars or rupiah, from prices you set.</p></div>
     <div><h3>Big clusters</h3><p>Built for more than 5,000 pods. In our test with 5,000 simulated pods, the first picture came after about one second.</p></div>
-    <div><h3><a href="report.html">Weekly report</a></h3><p>What broke, what was fixed and what is still a risk, on one page for your manager.</p><span class="beta">In development</span></div>
-    <div><h3><a href="spectrum.html#alerts">Alerts while it is closed</a></h3><p>A message to Telegram, Slack, Teams or email, sent from your cluster.</p><span class="beta">In development</span></div>
-    <div><h3><a href="move.html#plan">Move plan</a></h3><p>Lead one app from Docker into the cluster in six steps, and back if needed.</p><span class="beta">In development</span></div>
-    <div><h3><a href="download.html#check">Cluster check</a></h3><p>One button shows which features work on your cluster.</p><span class="beta">In development</span></div>
+    <div><h3><a href="report.html">Weekly report</a></h3><p>What broke, what was fixed and what is still a risk, on one page for your manager.</p></div>
+    <div><h3><a href="spectrum.html#alerts">Alerts while it is closed</a></h3><p>A message to Telegram, Slack, Teams or email, sent from your cluster.</p><span class="beta">Beta</span></div>
+    <div><h3><a href="move.html#plan">Move plan</a></h3><p>Lead one app from Docker into the cluster in six steps, and back if needed.</p></div>
+    <div><h3><a href="download.html#check">Cluster check</a></h3><p>One button shows which features work on your cluster.</p></div>
   </div>
   <div class="names">
     <h3>The names you will see in the app</h3>
@@ -161,9 +161,9 @@
 <section class="band lit" id="status"><div class="in">
   <div class="top"><h2>What works, and what is still early</h2><p class="lead">This is a beta. You should know what has been tested before you point it at a cluster that matters.</p></div>
   <div class="state">
-    <div><h3>Tested on a real test cluster</h3><ul><li>Connecting in read-only mode</li><li>Applying YAML and editing network policies</li><li>Blue-green update with automatic rollback</li><li>Installing and removing monitoring</li></ul></div>
-    <div class="mid"><h3>Beta, use with care</h3><ul><li>AI assistant with real providers</li><li>CCE and ACK sign-in and error hints</li><li>Terminal, port forwarding, scaling, restarts and Helm changes</li><li>The Mac and Linux apps</li></ul></div>
-    <div class="mid"><h3>In development</h3><ul><li>Dawn: releases, going back, GitHub and GitLab</li><li>Vigil: security checks and scan results</li><li>Spectrum: Live Map, health, timeline, logs and traces</li><li>Alerts, approvals, proof pages and the problem list for all clusters</li><li>Ready to move?, move plans, the weekly report and the cluster check</li><li>All of these ran on small local clusters only</li></ul></div>
+    <div><h3>Tested on small local clusters</h3><ul><li>Beacon, for one cluster or all of them</li><li>Dawn: versions, what changed and going back</li><li>Vigil: the 16 checks of your settings</li><li>Delete preview, approvals, record and proof page</li><li>Weekly report, move plan and cluster check</li><li>Terminal, files, logs by time and Helm changes</li></ul></div>
+    <div class="mid"><h3>Beta, use with care</h3><ul><li>Spectrum: Live Map, health, timeline and monitoring</li><li>Alerts while KubeLumen is closed</li><li>GitHub, GitLab and scan results</li><li>Blue-green updates</li><li>Lumi, the AI assistant</li><li>CCE and ACK sign-in and error hints</li></ul></div>
+    <div class="mid"><h3>Not tested yet</h3><ul><li>Real CCE and ACK clusters</li><li>Real accounts of GitHub, GitLab, AI and chat services</li><li>The newest features on Mac and Linux</li><li>A security review by an outside expert</li></ul></div>
     <div class="no"><h3>Not there yet</h3><ul><li>A public download</li><li>Signed installers, so your system will warn you</li><li>Automatic updates</li><li>Plugins</li></ul></div>
   </div>
 </div></section>

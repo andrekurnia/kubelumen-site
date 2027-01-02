@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 <title>Download KubeLumen</title>
-<meta name="description" content="Download the KubeLumen beta for Windows, macOS and Linux, and connect your first cluster.">
+<meta name="description" content="Get the KubeLumen 0.8.0 beta by invitation, for Windows and Linux, and connect your first cluster.">
 <link rel="canonical" href="https://kubelumen.andrekurnia.com/download.html">
 <meta name="theme-color" content="#0b1731">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,25 +29,37 @@
 <main id="main">
 <section class="dark page"><div class="in">
   <h1>Get the beta</h1>
-  <p class="lead">Version <span data-version>0.2.0-beta.1</span> for Windows, macOS and Linux. Free, with no account. Links appear here when the first public beta is published.</p>
+  <p class="lead">KubeLumen <span data-version>0.8.0</span> is a desktop app for Kubernetes. It starts read-only, shows every change before it happens, and explains problems in plain words.</p>
+  <p class="lead">By invitation for now. No access yet? Press <b>Request access</b> in Google Drive and add your name, company and clusters.</p>
 </div></section>
 <section class="dark band flush"><div class="in">
   <div class="perch"><canvas class="lumi" data-lumi="peek" data-still="assets/lumi/peek.png" aria-hidden="true"></canvas></div>
-  <div class="os">
-    <section data-os="win"><h2>Windows</h2><p class="small">Windows on 64-bit PCs.</p><ul>
-      <li><span>Most PCs<small>x64 installer</small></span><span class="soon" data-dl="win-x64" data-name="for Windows x64">Not published yet</span></li>
-      <li><span>Snapdragon PCs<small>ARM64 installer</small></span><span class="soon" data-dl="win-arm64" data-name="for Windows ARM64">Not published yet</span></li></ul></section>
-    <section data-os="mac"><h2>macOS</h2><p class="small">Check Apple menu, About This Mac.</p><ul>
-      <li><span>Apple silicon<small>M-series, DMG</small></span><span class="soon" data-dl="mac-arm64" data-name="for Apple silicon">Not published yet</span></li>
-      <li><span>Intel<small>x64, DMG</small></span><span class="soon" data-dl="mac-x64" data-name="for Intel Macs">Not published yet</span></li></ul></section>
-    <section data-os="linux"><h2>Linux</h2><p class="small">64-bit x64 systems.</p><ul>
-      <li><span>Most distributions<small>AppImage</small></span><span class="soon" data-dl="linux-appimage" data-name="as an AppImage">Not published yet</span></li>
-      <li><span>Debian and Ubuntu<small>deb package</small></span><span class="soon" data-dl="linux-deb" data-name="as a deb package">Not published yet</span></li></ul></section>
+  <p class="lead">Choose your system.</p>
+  <div class="os gap">
+    <details name="os" data-os="win"><summary><h2>Windows</h2><span class="small">Windows 10 or 11, 64-bit.</span></summary><div><ul>
+      <li><span>Most computers<small>KubeLumen-0.8.0-win-x64.exe</small></span><span class="soon">118 MB</span></li>
+      <li><span>Windows 11 on ARM<small>KubeLumen-0.8.0-win-arm64.exe</small></span><span class="soon">112 MB, not yet tried on a real ARM device</span></li></ul>
+      <a class="btn main" href="https://drive.google.com/drive/folders/1MeL4BxljTirlH42m6y3YtBUCd-vbUhCh" target="_blank" rel="noopener noreferrer">Download for Windows</a></div></details>
+    <details name="os" data-os="linux"><summary><h2>Linux</h2><span class="small">64-bit Intel or AMD.</span></summary><div><ul>
+      <li><span>Ubuntu and Debian<small>KubeLumen-0.8.0-linux-amd64.deb</small></span><span class="soon">99 MB, recommended</span></li>
+      <li><span>Other distributions<small>KubeLumen-0.8.0-linux-x86_64.AppImage</small></span><span class="soon">115 MB</span></li></ul>
+      <a class="btn main" href="https://drive.google.com/drive/folders/1MeL4BxljTirlH42m6y3YtBUCd-vbUhCh" target="_blank" rel="noopener noreferrer">Download for Linux</a></div></details>
+    <details name="os" data-os="mac"><summary><h2>macOS</h2><span class="small">Apple silicon and Intel.</span></summary><div><p class="later">Coming soon</p></div></details>
   </div>
 </div></section>
 <section class="band lit"><div class="in two">
-  <div><h2>Your system will show a warning</h2><p class="lead">The beta installers are not signed yet, so Windows SmartScreen and macOS Gatekeeper will warn you. Only continue if you downloaded the file from this page.</p></div>
-  <div><h2>Try it on a test cluster first</h2><p class="lead">Some features are new or have only been tested with simulated clusters. The <a href="index.html#status">beta status</a> lists them.</p></div>
+  <div><h2>Your system will show a warning</h2><p class="lead">The installers are not signed yet. On Windows you will see &#8220;Windows protected your PC&#8221;: choose <b>More info</b>, then <b>Run anyway</b>. A work computer, or Windows 11 with Smart App Control on, can block it completely. If that happens, ask your IT team. Only continue if you got the file from the invited folder.</p><p class="lead">Try it on a test cluster first. The <a href="index.html#status">beta status</a> lists what is still new.</p></div>
+  <div><h2>Check it, then install</h2><p class="lead">The folder has a <b>SHA256SUMS.txt</b>. Compare your download against it before you open it.</p>
+  <pre><code># Windows: check the file
+Get-FileHash .\KubeLumen-0.8.0-win-x64.exe
+
+# Ubuntu, Debian: check, then install
+sha256sum KubeLumen-0.8.0-linux-amd64.deb
+sudo apt install ./KubeLumen-0.8.0-linux-amd64.deb
+
+# AppImage
+chmod +x KubeLumen-0.8.0-linux-x86_64.AppImage
+./KubeLumen-0.8.0-linux-x86_64.AppImage</code></pre></div>
 </div></section>
 <section class="band lit flush"><div class="in faq">
   <h2>Your first five minutes</h2>
@@ -56,7 +68,7 @@
     <li><span>2</span><div><h3>Pick the contexts you want</h3><p>If a context runs a sign-in program, KubeLumen shows it and asks before running it.</p></div></li>
     <li><span>3</span><div><h3>Open Beacon, the problem list</h3><p>You get a list of what is wrong, the proof, and a suggested next step for each one.</p></div></li>
     <li><span>4</span><div><h3>Stay read-only while you look around</h3><p>Turn on writes for one cluster only when you are ready to change something.</p></div></li>
-      <li id="check"><span>5</span><div><h3>Not sure what works? Run the cluster check <span class="beta">In development</span></h3><p>Open Cluster check in the menu at the bottom left. It tries every feature on your cluster, usually in less than a minute, and changes nothing. You see what works, what your account may not do and what is not installed.</p><p>You can send its report to someone who helps you. Names, addresses and values are left out, but read it once first.</p></div></li>
+      <li id="check"><span>5</span><div><h3>Not sure what works? Run the cluster check</h3><p>Open Cluster check in the menu at the bottom left. It tries every feature on your cluster, usually in less than a minute, and changes nothing. You see what works, what your account may not do and what is not installed.</p><p>You can send its report to someone who helps you. Names, addresses and values are left out, but read it once first.</p></div></li>
   </ol>
 </div></section>
 <section class="band dark"><div class="in two">

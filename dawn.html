@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0b1731">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,10 +36,10 @@
 <main id="main">
 <section class="dark page"><div class="in top">
   <h1>What is live, and how it got there</h1>
-  <p class="lead">Dawn lists every app once, with its version, where it came from and its state. Problems come first. <span class="beta">In development</span></p>
+  <p class="lead">Dawn lists every app once, with its version, where it came from and its state. Problems come first.</p>
 </div></section>
 <section class="dark band flush" id="live"><div class="in">
-  <div class="top"><h2>Is my change live yet?</h2><p class="lead">Connect GitHub or GitLab, and each change becomes a line with five stops. Choose a change to see where it is.</p></div>
+  <div class="top"><h2>Is my change live yet?</h2><p class="lead">Connect GitHub or GitLab, and each change becomes a line with five stops. Choose a change to see where it is. <span class="beta">Beta</span></p></div>
   <div class="trip" id="trip" hidden>
     <div class="steps" role="group" aria-label="Sample changes">
       <button type="button" data-trip="0" aria-pressed="true">Add a coupon</button>
@@ -66,7 +66,7 @@
     <div class="shot"><img loading="lazy" src="assets/img/goback.png?v=1" width="1424" height="640" alt="A bar says that the app cart got worse because a new copy does not start. Next to it is a Go back button."></div></article>
   <article class="chap" id="repo"><div><h2>Your repositories, next to your apps</h2><p>Repo shows open pull requests, the latest changes and the build results. It works with GitHub, GitLab and your company’s own server.</p><p>An access key that can only read is enough. You can install Helm charts here too.</p></div>
     <div class="shot"><img loading="lazy" src="assets/img/repo.png?v=1" width="1100" height="545" alt="Two connected Git servers and the repository shop/web with one open pull request and three recent changes."></div></article>
-  <article class="chap" id="git"><div><h2>Fix it where it stays fixed</h2><p>If Argo CD or Flux controls an app, a change by hand may be undone. KubeLumen warns you and offers to propose the same change in Git.</p><p>It opens a pull request on a new branch. It never writes to the branch your app follows, and it never merges.</p></div>
+  <article class="chap" id="git"><div><h2>Fix it where it stays fixed</h2><p><span class="beta">Beta</span></p><p>If Argo CD or Flux controls an app, a change by hand may be undone. KubeLumen warns you and offers to propose the same change in Git.</p><p>It opens a pull request on a new branch. It never writes to the branch your app follows, and it never merges.</p></div>
     <div class="shot"><img loading="lazy" src="assets/img/gitfix.png?v=1" width="960" height="542" alt="A change preview says that Argo CD can undo this change, with a button named Propose this change in Git."></div></article>
   <article class="chap" id="bluegreen"><div><h2>Update without downtime</h2><p><span class="beta">Beta</span></p><p>A blue-green update starts the new version beside the old one, switches the traffic and watches. If it fails, KubeLumen can switch back by itself.</p></div>
     <div class="shot"><img loading="lazy" src="assets/img/bluegreen.png?v=2" width="1136" height="608" alt="Blue and green versions of the web app. Green is active and a Roll back to blue button is ready."></div></article>
